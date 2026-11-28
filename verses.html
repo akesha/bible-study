@@ -62,10 +62,39 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);
  .grp{break-after:avoid}
 }
 </style>
-</head>
+
+<style id="xnav-css">
+#xnav{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#efe7d8;border-bottom:1px solid #d8ccb6;padding:0;position:relative;z-index:60}
+#xnav .xin{max-width:1340px;margin:0 auto;padding:7px 20px;display:flex;align-items:center;
+ gap:5px;flex-wrap:wrap}
+#xnav .xlbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#7c7265;
+ margin-right:9px;white-space:nowrap}
+#xnav a{font-size:11.5px;color:#4a4237;text-decoration:none;padding:3px 9px;
+ border:1px solid transparent;border-radius:2px;white-space:nowrap}
+#xnav a:hover{border-color:#c9bca2;color:#9a3d25;background:#fffdf8}
+#xnav span.cur{font-size:11.5px;color:#9a3d25;font-weight:600;padding:3px 9px;
+ background:#fffdf8;border:1px solid #d8ccb6;border-radius:2px;white-space:nowrap}
+@media print{#xnav{display:none}}
+</style>
+<style>
+.niv{font-family:var(--sans);font-size:11.5px;line-height:1.5;color:var(--pine);
+ margin:0 0 8px;padding-left:15px}
+.niv b{color:var(--pine)}
+.brk{color:var(--rust);padding:0 4px}
+.chk{margin:30px 0 0;padding:14px 16px;background:#fffdf8;border:1px solid var(--rule)}
+.chk h3{font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
+ color:var(--ink3);margin:0 0 9px}
+.chk ul{list-style:none;margin:0;padding:0;column-count:2;column-gap:24px;
+ font-family:var(--sans);font-size:11px;line-height:1.75;color:var(--ink2)}
+.chk li::before{content:"\2713  ";color:var(--pine);font-weight:700}
+@media print{.chk{break-inside:avoid}}
+@media(max-width:700px){.chk ul{column-count:1}}
+</style></head>
 <body>
+<div id="xnav"><div class="xin"><span class="xlbl">2 Samuel 5 &middot; lesson set</span><a href="https://claude.ai/artifact/RXgn6dXzw1Q9SYDbu4bP9K" target="_blank" rel="noopener">Study notes</a><a href="https://claude.ai/artifact/7Et33fRA9eUvSw66J7CMz9" target="_blank" rel="noopener">Facilitator guide</a><a href="https://claude.ai/artifact/QtPumjNDKkkyy7TnX1TGEa" target="_blank" rel="noopener">Handout</a><span class="cur">Verses in full</span></div></div>
 <div class="bar"><div class="in">
- <p>King James text, public domain. Check against your NIV before you teach.</p>
+ <p>Berean Standard Bible, public domain. All 22 references, written out.</p>
  <button onclick="window.print()">Print</button>
 </div></div>
 
@@ -73,318 +102,255 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);
 <p class="kick">Reference sheet</p>
 <h1>Every verse, written out</h1>
 <p class="lede">All the scripture behind the lesson, in full, with a short note under each
-tying it to what you are teaching. Arranged in the order you will reach them.</p>
+tying it to what you are teaching. Every reference from your list, arranged in the order you will reach them.</p>
 
-<div class="note"><b>A note on the translation.</b> This is the King James, because it is in the
-public domain and can be printed in full. Your group reads the NIV, so the wording will differ
-in places — most noticeably at 5:8, where the KJV says <em>gutter</em> and modern versions say
-<em>water shaft</em>. Read from your own Bible in the room; use this to prepare.</div>
+<div class="note"><b>A note on the translation.</b> This is the
+<b>Berean Standard Bible</b>, a modern translation placed in the public domain in 2023, so it can
+be printed in full. It reads close to your NIV. Where the wording differs enough to matter in the
+room I have flagged it under the verse.
+<br><br>
+You can also use the NIV yourself. Biblica allows up to 500 verses without written permission, and
+for a church handout you do not sell, no full copyright notice is needed &mdash; just
+<em>(NIV&reg;)</em> after each quotation.</div>
 
-<!-- ===== PRIMARY TEXT ===== -->
 <p class="grp">The primary text &middot; 2 Samuel 5:1&ndash;12</p>
-
 <div class="v">
- <p class="ref">2 Samuel 5:1 <em>— they come to Hebron</em></p>
- <blockquote><span class="vn">1</span>Then came all the tribes of Israel to David unto Hebron,
- and spake, saying, Behold, we are thy bone and thy flesh.</blockquote>
- <p class="cm">Start here and the whole chapter has a shape. They are not surrendering to a
- conqueror, they are claiming kin. Seven years of civil war end with the northern tribes walking
- south to say <b>we are family</b>. 1 Chronicles 12:38&ndash;40 shows the scale of it: thousands
- from every tribe, three days of eating and drinking, provisions brought by their own relatives.</p>
+ <p class="ref">2 Samuel 5:1 <em>&mdash; they come to Hebron</em></p>
+ <blockquote><span class="vn">1</span>Then all the tribes of Israel came to David at Hebron and said, “Here we are, your own flesh and blood.</blockquote>
+ <p class="cm">Not a surrender, a claim of kin. Seven years of civil war end with the northern tribes walking south to say <b>we are family</b>. Hold this next to 1 Chronicles 12:38&ndash;40, which shows what the gathering actually looked like.</p>
 </div>
-
 <div class="v">
- <p class="ref">2 Samuel 5:2 <em>— the shepherd charge</em></p>
- <blockquote><span class="vn">2</span>Also in time past, when Saul was king over us, thou wast
- he that leddest out and broughtest in Israel: and the LORD said to thee, Thou shalt feed my
- people Israel, and thou shalt be a captain over Israel.</blockquote>
- <p class="cm">This is the verse that makes the shepherd material part of the text rather than an
- illustration you are importing. The word is <b>feed</b>. He is handed a flock, not a throne. The
- job he had at fifteen with sheep is the job he is being given at thirty-seven with people, and
- he had already shown what he would do for a flock: he killed a bear and a lion for one
- (1 Samuel 17:34&ndash;37).</p>
+ <p class="ref">2 Samuel 5:2 <em>&mdash; the shepherd charge</em></p>
+ <blockquote><span class="vn">2</span>Even in times past, while Saul was king over us, you were the one who led Israel out and brought them back. And to you the LORD said, ‘You will shepherd My people Israel, and you will be ruler over them.’”</blockquote>
+ <p class="niv"><b>In your NIV:</b> &ldquo;you will shepherd my people Israel&rdquo; &mdash; same word, same point.</p>
+ <p class="cm">This is what makes the shepherd material part of the text rather than an illustration you are importing. The word is <b>shepherd</b>. He is handed a flock, not a throne &mdash; the same job he had at fifteen, with a different kind of sheep. What he would do for a flock is in 1 Samuel 17:34&ndash;37.</p>
 </div>
-
 <div class="v">
- <p class="ref">2 Samuel 5:3 <em>— the covenant at Hebron</em></p>
- <blockquote><span class="vn">3</span>So all the elders of Israel came to the king to Hebron;
- and king David made a league with them in Hebron before the LORD: and they anointed David king
- over Israel.</blockquote>
- <p class="plain">A <em>league</em> is a covenant, a binding agreement between two parties.</p>
- <p class="cm">Your question here lands because the obvious answer is wrong. This is <b>not</b>
- the divine covenant; that one comes in chapter 7. This runs two ways: they make him king, and
- he commits to being a good and fair king to them. Note that it is made <em>before the LORD</em>
- — God is the witness, not one of the signers. Third anointing, age thirty-seven.</p>
+ <p class="ref">2 Samuel 5:3 <em>&mdash; the covenant at Hebron</em></p>
+ <blockquote><span class="vn">3</span>So all the elders of Israel came to the king at Hebron, where King David made with them a covenant before the LORD. And they anointed him king over Israel.</blockquote>
+ <p class="cm">Your question lands here because the obvious answer is wrong. This is <b>not</b> the divine covenant; that one comes in chapter 7. It runs two ways: they make him king, and he commits to being a good and fair king to them.</p>
+ <p class="cm">Note it is made <em>before the LORD</em>. God is the witness, not one of the signers. Third anointing, age thirty-seven.</p>
 </div>
-
 <div class="v">
- <p class="ref">2 Samuel 5:4&ndash;5 <em>— the arithmetic</em></p>
- <blockquote><span class="vn">4</span>David was thirty years old when he began to reign, and he
- reigned forty years. <span class="vn">5</span>In Hebron he reigned over Judah seven years and
- six months: and in Jerusalem he reigned thirty and three years over all Israel and
- Judah.</blockquote>
- <p class="cm">Do the subtraction out loud. Anointed by Samuel as a boy, crowned over Judah at
- thirty, crowned over everyone at thirty-seven. <b>More than twenty years of waiting</b> between
- the first anointing and this chapter. That gap is application one, and the numbers are right
- here in the text rather than something you have to assert.</p>
+ <p class="ref">2 Samuel 5:4&ndash;5 <em>&mdash; the arithmetic</em></p>
+ <blockquote><span class="vn">4</span>David was thirty years old when he became king, and he reigned forty years. <span class="vn">5</span>In Hebron he reigned over Judah seven years and six months, and in Jerusalem he reigned thirty-three years over all Israel and Judah.</blockquote>
+ <p class="cm">Do the subtraction out loud. Anointed by Samuel as a boy, crowned over Judah at thirty, crowned over everyone at thirty-seven. <b>More than twenty years of waiting.</b> Application one is sitting in the numbers; you do not have to assert it.</p>
 </div>
-
 <div class="v">
- <p class="ref">2 Samuel 5:6 <em>— the taunt</em></p>
- <blockquote><span class="vn">6</span>And the king and his men went to Jerusalem unto the
- Jebusites, the inhabitants of the land: which spake unto David, saying, Except thou take away
- the blind and the lame, thou shalt not come in hither: thinking, David cannot come in
- hither.</blockquote>
- <p class="cm">The insult is that their weakest defenders would be enough to stop him. They had
- earned the confidence: Benjamin had failed to take this city (Judges 1:21) and Judah had failed
- (Joshua 15:63). The stronghold was sealed and sat on a hill, with the Gihon spring as its only
- fresh water. This is the trash talk David does not answer, which is application two.</p>
+ <p class="ref">2 Samuel 5:6 <em>&mdash; the taunt</em></p>
+ <blockquote><span class="vn">6</span>Now the king and his men marched to Jerusalem against the Jebusites who inhabited the land. The Jebusites said to David: “You will never get in here. Even the blind and lame can repel you.” For they thought, “David cannot get in here.”</blockquote>
+ <p class="cm">The insult is that their weakest defenders would be enough. They had earned the confidence: Benjamin failed to take this city (Judges 1:21) and so did Judah (Joshua 15:63). This is the trash talk David does not answer.</p>
 </div>
-
 <div class="v">
- <p class="ref">2 Samuel 5:7 <em>— he takes it anyway</em></p>
- <blockquote><span class="vn">7</span>Nevertheless David took the strong hold of Zion: the same
- is the city of David.</blockquote>
- <p class="cm">One word carries the application: <b>Nevertheless</b>. No speech back, no
- negotiation, no delay. He had verse 10 already — the LORD was with him — so he went. This is
- also where to head off the Christmas confusion: <em>city of David</em> here means Jerusalem,
- but in Luke 2 it means Bethlehem.</p>
+ <p class="ref">2 Samuel 5:7 <em>&mdash; he takes it anyway</em></p>
+ <blockquote><span class="vn">7</span>Nevertheless, David captured the fortress of Zion (that is, the City of David).</blockquote>
+ <p class="cm">One word carries the application: <b>Nevertheless</b>. No speech back, no negotiation, no delay. Also the place to head off the Christmas confusion &mdash; <em>City of David</em> here is Jerusalem, but in Luke 2 it is Bethlehem.</p>
 </div>
-
 <div class="v">
- <p class="ref">2 Samuel 5:8 <em>— the shaft, and the saying</em></p>
- <blockquote><span class="vn">8</span>And David said on that day, Whosoever getteth up to the
- gutter, and smiteth the Jebusites, and the lame and the blind, that are hated of David's soul,
- he shall be chief and captain. Wherefore they said, The blind and the lame shall not come into
- the house.</blockquote>
- <p class="plain">The <em>gutter</em> (Hebrew <em>tsinnor</em>) is usually translated water
- shaft. &ldquo;He shall be chief and captain&rdquo; is supplied from 1 Chronicles 11:6.</p>
- <p class="cm">Two whole threads start in this one verse. <b>First, the puzzle:</b> he offers the
- command, though Joab already held it. <b>Second, the saying:</b> the last sentence is the
- narrator telling you a proverb was born here, and it was misused for generations to keep the
- disabled out of the temple and out of ordinary life. They should not have. Two things answer
- it — Mephibosheth at his table, and Matthew 21:14.</p>
+ <p class="ref">2 Samuel 5:8 <em>&mdash; the shaft, and the saying</em></p>
+ <blockquote><span class="vn">8</span>On that day he said, “Whoever attacks the Jebusites must use the water shaft to reach the lame and blind who are despised by David.” That is why it is said, “The blind and the lame will never enter the palace.”</blockquote>
+ <p class="plain">The water shaft is the Hebrew <em>tsinnor</em>; the King James calls it the gutter. The Gihon spring was the sealed city&rsquo;s only fresh water.</p>
+ <p class="cm">Two threads start in one verse. <b>The puzzle:</b> the command is being offered, though Joab already held it &mdash; 1 Chronicles 11:6 supplies the missing half of the sentence. <b>The saying:</b> the last line is the narrator telling you a proverb was born here, and it was misused for generations to keep the disabled out. They should not have. Two things answer it, 2 Samuel 9 and Matthew 21:14.</p>
 </div>
-
 <div class="v">
- <p class="ref">2 Samuel 5:9 <em>— the Millo</em></p>
- <blockquote><span class="vn">9</span>So David dwelt in the fort, and called it the city of
- David. And David built round about from Millo and inward.</blockquote>
- <p class="plain">The <em>Millo</em> was a large stone and earth terrace structure, already built
- by the Jebusites.</p>
- <p class="cm">He did not start from nothing. He inherited their engineering and built out from
- it, which is a quieter version of the same point as Hiram two verses later: God supplied what
- he needed through people who were not his.</p>
+ <p class="ref">2 Samuel 5:9 <em>&mdash; the Millo</em></p>
+ <blockquote><span class="vn">9</span>So David took up residence in the fortress and called it the City of David. He built it up all the way around, from the supporting terraces inward.</blockquote>
+ <p class="plain">&ldquo;Supporting terraces&rdquo; renders the Hebrew <em>Millo</em>.</p>
+ <p class="cm">He did not start from nothing. The supporting terraces are the Millo, already built by the Jebusites; he inherited their engineering and built out from it. A quieter version of the same point Hiram makes two verses later.</p>
 </div>
-
 <div class="v">
- <p class="ref">2 Samuel 5:10 <em>— why he was not worried</em></p>
- <blockquote><span class="vn">10</span>And David went on, and grew great, and the LORD God of
- hosts was with him.</blockquote>
- <p class="cm">Point back at this one when you teach verse 6. He did not trade insults with the
- Jebusites because he already knew this. When you are in the right, you do not have to argue;
- you go and do what you were assigned.</p>
+ <p class="ref">2 Samuel 5:10 <em>&mdash; why he was not worried</em></p>
+ <blockquote><span class="vn">10</span>And David became greater and greater, for the LORD God of Hosts was with him.</blockquote>
+ <p class="cm">Point back at this when you teach verse 6. He did not trade insults because he already knew this. When you are in the right you do not have to argue; you go and do what you were assigned.</p>
 </div>
-
 <div class="v">
- <p class="ref">2 Samuel 5:11 <em>— Hiram builds the palace</em></p>
- <blockquote><span class="vn">11</span>And Hiram king of Tyre sent messengers to David, and
- cedar trees, and carpenters, and masons: and they built David an house.</blockquote>
- <p class="cm">Tyre is in present-day Lebanon, and Hiram stayed an ally into Solomon's reign.
- Several Bibles head this section <em>Hiram's Recognition of David</em>, and that is how the
- narrative uses it: the foreign king showing up is evidence that God has established him, which
- is the setup for the very next verse. Your own conclusion list says it best —
- <b>trusting God's sovereignty means being open to help from unexpected sources</b>. Hiram is
- the unexpected source.</p>
+ <p class="ref">2 Samuel 5:11 <em>&mdash; Hiram builds the palace</em></p>
+ <blockquote><span class="vn">11</span>Now Hiram king of Tyre sent envoys to David, along with cedar logs, carpenters, and stonemasons, and they built a palace for David.</blockquote>
+ <p class="cm">Tyre is in present-day Lebanon, and Hiram stayed an ally into Solomon&rsquo;s reign. Several Bibles head this section <em>Hiram&rsquo;s Recognition of David</em>, and that is how the narrative uses it: the foreign king arriving is evidence God has established him, which sets up the very next verse.</p>
+ <p class="cm">Your own conclusion list says it best &mdash; <b>trusting God&rsquo;s sovereignty means being open to help from unexpected sources</b>. Hiram is the unexpected source.</p>
 </div>
-
 <div class="v">
- <p class="ref">2 Samuel 5:12 <em>— the main verse</em></p>
- <blockquote><span class="vn">12</span>And David perceived that the LORD had established him
- king over Israel, and that he had exalted his kingdom for his people Israel's sake.</blockquote>
- <p class="cm">Everything lands here. Two things David understood, and the second is the one
- people skip. He knew <b>who</b> put him there, and he knew <b>who it was for</b>. The kingdom
- was exalted for the people's sake, not his own. When God gives you something great it is not
- just for you — a gift or a skill is not something you keep.</p>
+ <p class="ref">2 Samuel 5:12 <em>&mdash; the main verse</em></p>
+ <blockquote><span class="vn">12</span>And David realized that the LORD had established him as king over Israel and had exalted his kingdom for the sake of His people Israel.</blockquote>
+ <p class="cm">Everything lands here. Two things David understood, and people skip the second. He knew <b>who</b> put him there, and he knew <b>who it was for</b>. The kingdom was exalted for the people&rsquo;s sake. When God gives you something great it is not just for you.</p>
 </div>
-
-<!-- ===== BACKSTORY ===== -->
+<p class="grp">Before the throne</p>
+<div class="v">
+ <p class="ref">1 Samuel 16:13&ndash;14 <em>&mdash; the Spirit comes, and leaves</em></p>
+ <blockquote><span class="vn">13</span>So Samuel took the horn of oil and anointed him in the presence of his brothers, and the Spirit of the LORD rushed upon David from that day forward. Then Samuel set out and went to Ramah. <span class="vn">14</span>Now the Spirit of the LORD had departed from Saul, and a spirit of distress from the LORD began to torment him.</blockquote>
+ <p class="cm">Read them back to back, because the two halves are one sentence in effect. The Spirit arrives on David in verse 13 and has departed from Saul in verse 14. Also your answer to anyone who says the Holy Spirit is only a New Testament matter.</p>
+</div>
+<div class="v">
+ <p class="ref">1 Samuel 17:34&ndash;37 <em>&mdash; the bear and the lion</em></p>
+ <blockquote><span class="vn">34</span>David replied, “Your servant has been tending his father’s sheep, and whenever a lion or a bear came and carried off a lamb from the flock, <span class="vn">35</span>I went after it, struck it down, and delivered the lamb from its mouth. If it reared up against me, I would grab it by its fur, strike it down, and kill it. <span class="vn">36</span>Your servant has killed lions and bears; this uncircumcised Philistine will be like one of them, for he has defied the armies of the living God.” <span class="vn">37</span>David added, “The LORD, who delivered me from the claws of the lion and the bear, will deliver me from the hand of this Philistine.” “Go,” said Saul, “and may the LORD be with you.”</blockquote>
+ <p class="cm">The shepherd credentials, earned before anyone was watching. He is not bragging about courage; he is reporting what the job required. Verse 37 is the pattern that repeats at Jerusalem &mdash; <b>the God who delivered me before will deliver me now</b>.</p>
+</div>
+<p class="grp">What a king was supposed to be &middot; Deuteronomy 17</p>
+<div class="v">
+ <p class="ref">Deuteronomy 17:14&ndash;20 <em>&mdash; the rules for a king</em></p>
+ <blockquote><span class="vn">14</span>When you enter the land that the LORD your God is giving you and have taken possession of it and settled in it, and you say, “Let us set a king over us like all the nations around us,” <span class="vn">15</span>you are to appoint over yourselves the king whom the LORD your God shall choose. Appoint a king from among your brothers; you are not to set over yourselves a foreigner who is not one of your brothers. <span class="vn">16</span>But the king must not acquire many horses for himself or send the people back to Egypt to acquire more horses, for the LORD has said, ‘You are never to go back that way again.’ <span class="vn">17</span>He must not take many wives for himself, lest his heart go astray. He must not accumulate for himself large amounts of silver and gold. <span class="vn">18</span>When he is seated on his royal throne, he must write for himself a copy of this instruction on a scroll in the presence of the Levitical priests. <span class="vn">19</span>It is to remain with him, and he is to read from it all the days of his life, so that he may learn to fear the LORD his God by carefully observing all the words of this instruction and these statutes. <span class="vn">20</span>Then his heart will not be exalted above his countrymen, and he will not turn aside from the commandment, to the right or to the left, in order that he and his sons may reign many years over his kingdom in Israel.</blockquote>
+ <p class="cm">The job description written centuries before anyone held the job. Three prohibitions &mdash; horses, wives, silver and gold &mdash; and one requirement, that he write out the law himself and read it every day.</p>
+ <p class="cm">Teach it as the measuring stick. <b>David keeps verse 20 and breaks verse 17.</b> Solomon breaks all three. The reason given for the wives is in the text itself: <em>lest his heart go astray</em>.</p>
+</div>
+<p class="grp">The gathering</p>
+<div class="v">
+ <p class="ref">1 Chronicles 12:38&ndash;40 <em>&mdash; three days of feasting</em></p>
+ <blockquote><span class="vn">38</span>All these men of war, arrayed for battle, came to Hebron fully determined to make David king over all Israel. And all the rest of the Israelites were of one mind to make David king. <span class="vn">39</span>They spent three days there eating and drinking with David, for their relatives had provided for them. <span class="vn">40</span>And their neighbors from as far away as Issachar, Zebulun, and Naphtali came bringing food on donkeys, camels, mules, and oxen—abundant supplies of flour, fig cakes and raisin cakes, wine and oil, oxen and sheep. Indeed, there was joy in Israel.</blockquote>
+ <p class="cm">Chapter 5 makes it sound like a half-day event. It was not. Thousands came, from every tribe, and stayed <b>three days</b> &mdash; days, not years &mdash; with their own relatives sending the food. The last four words are the point: <em>there was joy in Israel</em>.</p>
+</div>
 <p class="grp">The backstory &middot; why the job was open</p>
-
 <div class="v">
- <p class="ref">2 Samuel 3:39 <em>— David's hands are tied</em></p>
- <blockquote><span class="vn">39</span>And I am this day weak, though anointed king; and these
- men the sons of Zeruiah be too hard for me: the LORD shall reward the doer of evil according
- to his wickedness.</blockquote>
- <p class="plain">Zeruiah was David's sister; her sons were Joab, Abishai and Asahel.</p>
- <p class="cm">This is the verse that answers the puzzle. Joab had just murdered Abner, the man
- bringing him ten tribes, and David says plainly that he cannot touch him. <b>Anointed king and
- weak in the same sentence.</b> He cannot fire Joab and he cannot punish him — so at Jerusalem
- he makes him win the job in public instead.</p>
+ <p class="ref">1 Chronicles 2:16 <em>&mdash; who the sons of Zeruiah were</em></p>
+ <blockquote><span class="vn">16</span>Their sisters were Zeruiah and Abigail. And the three sons of Zeruiah were Abishai, Joab, and Asahel.</blockquote>
+ <p class="cm">Keep this one close, because the whole backstory turns on it. Zeruiah was David&rsquo;s sister, so Joab, Abishai and Asahel are his <b>nephews</b>. When Abner kills Asahel he is killing Joab&rsquo;s brother, and when David cannot control Joab he cannot control his own family.</p>
 </div>
-
 <div class="v">
- <p class="ref">1 Chronicles 11:6 <em>— the payoff</em></p>
- <blockquote><span class="vn">6</span>And David said, Whosoever smiteth the Jebusites first
- shall be chief and captain. So Joab the son of Zeruiah went first up, and was chief.</blockquote>
- <p class="cm">Chronicles tells you plainly what Samuel only implies. Worth adding the detail
- that makes it tidy: in 2 Samuel 2:13 Joab is already commanding David's forces, so the prize at
- Jerusalem is command of a <b>united Israel</b>, not of Judah alone. A bigger job, not the same
- job, and one that had to be earned where everyone could see.</p>
+ <p class="ref">2 Samuel 2:12&ndash;17 <em>&mdash; the pool of Gibeon</em></p>
+ <blockquote><span class="vn">12</span>One day Abner son of Ner and the servants of Ish-bosheth son of Saul marched out from Mahanaim to Gibeon. <span class="vn">13</span>So Joab son of Zeruiah and along with the servants of David, marched out and met them by the pool of Gibeon. And the two groups took up positions on opposite sides of the pool. <span class="vn">14</span>Then Abner said to Joab, “Let us have the young men get up and compete before us.” “Let them get up,” Joab replied. <span class="vn">15</span>So they got up and were counted off—twelve for Benjamin and Ish-bosheth son of Saul, and twelve for David. <span class="vn">16</span>Then each man grabbed his opponent by the head and thrust his sword into his opponent’s side, and they all fell together. So this place, which is in Gibeon, is called Helkath-hazzurim. <span class="vn">17</span>The battle that day was intense, and Abner and the men of Israel were defeated by the servants of David.</blockquote>
+ <p class="cm">Twelve a side, and every one of them had the same idea at the same instant. Nobody won. The place got named for it. <b>This is how the war starts</b> &mdash; not with strategy, with twenty-four young men killing each other simultaneously.</p>
 </div>
-
-<!-- ===== TO THIS DAY ===== -->
-<p class="grp">&ldquo;Unto this day&rdquo; &middot; the two verses you went looking for</p>
-
 <div class="v">
- <p class="ref">Joshua 15:63 <em>— Judah could not</em></p>
- <blockquote><span class="vn">63</span>As for the Jebusites the inhabitants of Jerusalem, the
- children of Judah could not drive them out: but the Jebusites dwell with the children of Judah
- at Jerusalem unto this day.</blockquote>
+ <p class="ref">2 Samuel 2:18&ndash;23 <em>&mdash; Asahel will not turn aside</em></p>
+ <blockquote><span class="vn">18</span>The three sons of Zeruiah were there: Joab, Abishai, and Asahel. Now Asahel was fleet of foot like a wild gazelle, <span class="vn">19</span>and he chased Abner, not turning to the right or to the left in his pursuit. <span class="vn">20</span>And Abner glanced back and said, “Is that you, Asahel?” “It is,” Asahel replied. <span class="vn">21</span>So Abner told him, “Turn to your right or to your left, seize one of the young men, and take his equipment for yourself.” But Asahel would not stop chasing him. <span class="vn">22</span>Once again, Abner warned Asahel, “Stop chasing me. Why should I strike you to the ground? How could I show my face to your brother Joab?” <span class="vn">23</span>But Asahel refused to turn away. So Abner thrust the butt of his spear into his stomach, and it came out his back, and he fell dead on the spot. And every man paused when he came to the place where Asahel had fallen and died.</blockquote>
+ <p class="cm">Abner warns him twice and says exactly why: <em>How could I show my face to your brother Joab?</em> He knows what killing this man will cost. Asahel refuses, and the blood feud that governs the next two chapters begins here.</p>
 </div>
-
 <div class="v">
- <p class="ref">Judges 1:21 <em>— Benjamin could not</em></p>
- <blockquote><span class="vn">21</span>And the children of Benjamin did not drive out the
- Jebusites that inhabited Jerusalem; but the Jebusites dwell with the children of Benjamin in
- Jerusalem unto this day.</blockquote>
- <p class="cm">Both verses do two jobs. They show why taking this city was a big deal — two
- tribes had already failed. And they are the phrase you were hunting for. <b>&ldquo;Unto this
- day&rdquo; means the day the writer was writing</b>, not today, which is why these verses do
- not mean Jebusites are in Jerusalem now. Your own caution still stands though: a people can
- stop being a named group without disappearing.</p>
+ <p class="ref">2 Samuel 2:30&ndash;31 <em>&mdash; the count</em></p>
+ <blockquote><span class="vn">30</span>When Joab returned from pursuing Abner, he gathered all the troops. In addition to Asahel, nineteen of David’s servants were missing, <span class="vn">31</span>but they had struck down 360 Benjamites who were with Abner.</blockquote>
+ <p class="cm">The exact figures, if you want them: <b>360 and 19</b>, plus Asahel. Easy to cut if you are running long; the one name that matters is the one at the end of verse 30.</p>
 </div>
-
-<!-- ===== THE SAYING OVERTURNED ===== -->
+<div class="v">
+ <p class="ref">Joshua 20:7 <em>&mdash; Hebron is a city of refuge</em></p>
+ <blockquote><span class="vn">7</span>So they set apart Kedesh in Galilee in the hill country of Naphtali, Shechem in the hill country of Ephraim, and Kiriath-arba (that is, Hebron) in the hill country of Judah.</blockquote>
+ <p class="cm">Drop this in before the murder and it makes the murder land. Hebron was set apart as a <b>city of refuge</b> &mdash; the place where someone who killed could not be reached by an avenger. Which is precisely where Joab kills Abner.</p>
+</div>
+<div class="v">
+ <p class="ref">2 Samuel 3:27 <em>&mdash; Joab kills Abner</em></p>
+ <blockquote><span class="vn">27</span>When Abner returned to Hebron, Joab pulled him aside into the gateway, as if to speak to him privately, and there Joab stabbed him in the stomach. So Abner died on account of the blood of Joab’s brother Asahel.</blockquote>
+ <p class="cm">At the gateway. Of a city of refuge. The text gives the motive plainly in the last clause, so you do not have to supply it. David had no part in this and does not learn of it until it is done.</p>
+</div>
+<div class="v">
+ <p class="ref">2 Samuel 3:38&ndash;39 <em>&mdash; and David cannot touch him</em></p>
+ <blockquote><span class="vn">38</span>Then the king said to his servants, “Do you not realize that a great prince has fallen today in Israel? <span class="vn">39</span>And I am weak this day, though anointed as king, and these men, the sons of Zeruiah, are too fierce for me. May the LORD repay the evildoer according to his evil!”</blockquote>
+ <p class="cm">The verse that answers the puzzle. <b>Anointed king and weak in the same sentence.</b> He cannot punish Joab and he cannot replace him, so he hands it to God and waits.</p>
+ <p class="cm">Why say it publicly? He was mid-negotiation for the ten northern tribes. If the north believed he invited Abner to Hebron and killed him, the unification was finished. The grief had to be seen.</p>
+</div>
+<div class="v">
+ <p class="ref">2 Samuel 4:11&ndash;12 <em>&mdash; the head brought to David</em></p>
+ <blockquote><span class="vn">11</span>How much more, when wicked men kill a righteous man in his own house and on his own bed, shall I not now require his blood from your hands and remove you from the earth!” <span class="vn">12</span>So David commanded his young men, and they killed Rechab and Baanah. They cut off their hands and feet and hung their bodies by the pool in Hebron, but they took the head of Ish-bosheth and buried it in Abner’s tomb in Hebron.</blockquote>
+ <p class="cm">Two men kill the last of Saul&rsquo;s house and bring the head expecting a reward. David executes them instead. He will not let other people&rsquo;s violence do his work, and he makes sure everyone can see he refused &mdash; the bodies are hung at the pool in public, and Ish-bosheth&rsquo;s head is buried with honor in Abner&rsquo;s tomb.</p>
+ <p class="cm">Your group&rsquo;s own line fits here better than anything I could add: character is who you really are, reputation is who people say you are. He needed both.</p>
+</div>
+<div class="v">
+ <p class="ref">1 Chronicles 11:6 <em>&mdash; the payoff</em></p>
+ <blockquote><span class="vn">6</span>Now David had said, “Whoever is the first to strike down a Jebusite will become chief commander.” And Joab son of Zeruiah went up first, and he became the chief.</blockquote>
+ <p class="cm">Chronicles says plainly what Samuel only implies, and closes the loop you opened at minute zero. Worth adding the detail that makes it tidy: Joab was <b>already</b> leading David&rsquo;s forces back in 2 Samuel 2:13, so the prize here is command of a united Israel, not of Judah alone. A bigger job, earned in public, where no one could call it family favoritism.</p>
+</div>
+<p class="grp">&ldquo;To this day&rdquo; &middot; the two verses you went looking for</p>
+<div class="v">
+ <p class="ref">Joshua 15:63 <em>&mdash; Judah could not</em></p>
+ <blockquote><span class="vn">63</span>But the descendants of Judah could not drive out the Jebusites living in Jerusalem. So to this day the Jebusites live there among the descendants of Judah.</blockquote>
+</div>
+<div class="v">
+ <p class="ref">Judges 1:21 <em>&mdash; Benjamin could not</em></p>
+ <blockquote><span class="vn">21</span>The Benjamites, however, failed to drive out the Jebusites living in Jerusalem. So to this day the Jebusites live there among the Benjamites.</blockquote>
+ <p class="cm">Both verses do two jobs. They show why taking this city mattered &mdash; two tribes had already failed. And they are the phrase you were hunting for. <b>&ldquo;To this day&rdquo; means the day the writer was writing</b>, not today. Your own caution still stands: a people can stop being a named group without disappearing.</p>
+</div>
 <p class="grp">The saying, and the One who overturned it</p>
-
 <div class="v">
- <p class="ref">Luke 2:11 <em>— a different city of David</em></p>
- <blockquote><span class="vn">11</span>For unto you is born this day in the city of David a
- Saviour, which is Christ the Lord.</blockquote>
- <p class="cm">Same phrase, different city. In 2 Samuel 5 the city of David is Jerusalem, the
- city he captured. In Luke it is <b>Bethlehem</b>, where David was born and where Jesus was
- born. Worth two minutes in December.</p>
+ <p class="ref">2 Samuel 9:6&ndash;8, 13 <em>&mdash; Mephibosheth at the table</em></p>
+ <blockquote><span class="vn">6</span>And when Mephibosheth son of Jonathan, the son of Saul, came to David, he fell facedown in reverence. Then David said, “Mephibosheth!” “I am your servant,” he replied. <span class="vn">7</span>“Do not be afraid,” said David, “for surely I will show you kindness for the sake of your father Jonathan. I will restore to you all the land of your grandfather Saul, and you will always eat at my table.” <span class="vn">8</span>Mephibosheth bowed down and said, “What is your servant, that you should show regard for a dead dog like me?” <span class="vn">13</span>So Mephibosheth lived in Jerusalem, because he always ate at the king’s table, and he was lame in both feet.</blockquote>
+ <p class="cm">The irony is inside David&rsquo;s own story. Say <b>grandson</b> out loud, as verse 6 does &mdash; there are two men named Mephibosheth, and the other one was Saul&rsquo;s son.</p>
+ <p class="cm">Then let verse 13 sit there. The chapter ends on those two facts side by side: <em>he always ate at the king&rsquo;s table</em>, and <em>he was lame in both feet</em>. The man the proverb excluded had a permanent seat.</p>
 </div>
-
 <div class="v">
- <p class="ref">Matthew 21:14 <em>— the saying overturned</em></p>
- <blockquote><span class="vn">14</span>And the blind and the lame came to him in the temple;
- and he healed them.</blockquote>
- <p class="cm">Eleven words, and they undo a proverb that had run for a thousand years. The
- phrase from 2 Samuel 5:8 was <em>the blind and the lame shall not come into the house</em>.
- Here they come into the house, and He heals them. <b>Not softened. Overturned.</b> Say the two
- verses back to back and the room will hear it.</p>
+ <p class="ref">Matthew 21:14 <em>&mdash; the saying overturned</em></p>
+ <blockquote><span class="vn">14</span>The blind and the lame came to Him at the temple, and He healed them.</blockquote>
+ <p class="cm">Twelve words, and they undo a proverb that had run a thousand years. 2 Samuel 5:8 said the blind and the lame will never enter the palace. Here they come into the temple, and He heals them. <b>Not softened. Overturned.</b> Read the two verses back to back and the room will hear it.</p>
 </div>
-
+<p class="grp">Which city of David?</p>
 <div class="v">
- <p class="ref">Acts 2:29&ndash;30 <em>— David called a prophet</em></p>
- <blockquote><span class="vn">29</span>Men and brethren, let me freely speak unto you of the
- patriarch David, that he is both dead and buried, and his sepulchre is with us unto this day.
- <span class="vn">30</span>Therefore being a prophet, and knowing that God had sworn with an oath
- to him, that of the fruit of his loins, according to the flesh, he would raise up Christ to sit
- on his throne.</blockquote>
- <p class="cm">This is the prophet reference for your roles list — <b>Acts 2, not Acts 21</b>.
- Peter is preaching at Pentecost. Note that &ldquo;unto this day&rdquo; shows up here too, doing
- the same job it does in Joshua and Judges.</p>
+ <p class="ref">Luke 2:4 <em>&mdash; Bethlehem, named</em></p>
+ <blockquote><span class="vn">4</span>So Joseph also went up from Nazareth in Galilee to Judea, to the city of David called Bethlehem, since he was from the house and line of David.</blockquote>
 </div>
-
-<!-- ===== FAIRNESS ===== -->
+<div class="v">
+ <p class="ref">Luke 2:11 <em>&mdash; the announcement</em></p>
+ <blockquote><span class="vn">11</span>Today in the city of David a Savior has been born to you. He is Christ the Lord!</blockquote>
+ <p class="cm">Verse 4 settles it before the angel ever speaks: <b>the city of David called Bethlehem</b>. Same phrase as 2 Samuel 5:7, different city, and the reason is in the verse &mdash; Joseph was of the house and line of David.</p>
+</div>
 <p class="grp">Fair, meaning equitable &middot; the list that kept going missing</p>
-
 <div class="v">
- <p class="ref">2 Samuel 8:15 <em>— the anchor verse</em></p>
- <blockquote><span class="vn">15</span>And David reigned over all Israel; and David executed
- judgment and justice unto all his people.</blockquote>
- <p class="plain">Other translations: <em>justice and equity to all his people</em>, or
- <em>what was fair and right for all his people</em>.</p>
- <p class="cm">This is the verse behind your claim that nobody is described as fair more than
- David, and it sits three chapters after the one you are teaching. The word that matters is
- <b>all</b>. Note it also echoes the covenant in 5:3 — he promised to be fair to them, and this
- is the text saying he was.</p>
+ <p class="ref">2 Samuel 8:15 <em>&mdash; the anchor verse</em></p>
+ <blockquote><span class="vn">15</span>Thus David reigned over all Israel and administered justice and righteousness for all his people:</blockquote>
+ <p class="niv"><b>In your NIV:</b> &ldquo;doing what was just and right for all his people.&rdquo;</p>
+ <p class="cm">This is the verse behind your claim that nobody is described as fair more than David, and it sits three chapters after the one you are teaching. The word that matters is <b>all</b>. It also echoes the covenant back in 5:3 &mdash; he promised to be a fair king, and this is the text saying he was.</p>
 </div>
-
 <div class="v">
- <p class="ref">1 Samuel 30:24&ndash;25 <em>— fairness with a cost</em></p>
- <blockquote><span class="vn">24</span>For who will hearken unto you in this matter? but as his
- part is that goeth down to the battle, so shall his part be that tarrieth by the stuff: they
- shall part alike. <span class="vn">25</span>And it was so from that day forward, that he made it
- a statute and an ordinance for Israel unto this day.</blockquote>
- <p class="plain">&ldquo;Tarrieth by the stuff&rdquo; means stayed behind with the baggage.</p>
- <p class="cm">The concrete case, and better than the general statement. Two hundred of his men
- were too exhausted to cross the ravine. The ones who fought said those men should get nothing.
- David overruled his own fighters in their favor and then <b>made it permanent law</b>. Fairness
- that costs you something with your own people is the kind worth teaching.</p>
+ <p class="ref">1 Samuel 30:21&ndash;25 <em>&mdash; fairness that cost him something</em></p>
+ <blockquote><span class="vn">21</span>When David came to the two hundred men who had been too exhausted to follow him and who were left behind at the Brook of Besor, they came out to meet him and the troops with him. As David approached the men, he greeted them, <span class="vn">22</span>but all the wicked and worthless men among those who had gone with David said, “Because they did not go with us, we will not share with them the plunder we recovered, except for each man’s wife and children. They may take them and go.” <span class="vn">23</span>But David said, “My brothers, you must not do this with what the LORD has given us. He has protected us and delivered into our hands the raiders who came against us. <span class="vn">24</span>Who will listen to your proposal? The share of the one who went to battle will match the share of the one who stayed with the supplies. They will share alike.” <span class="vn">25</span>And so it has been from that day forward. David established this statute and ordinance for Israel to this very day.</blockquote>
+ <p class="cm">The concrete case, and far better than the general statement. Two hundred men were too exhausted to cross the brook. The ones who fought wanted them to get nothing. <b>David overruled his own fighters</b> &mdash; and then made it permanent law.</p>
+ <p class="cm">Note who he argues with. Not the enemy. His own winning side, on behalf of the men who could not keep up.</p>
 </div>
-
-<!-- ===== THE STANDARD ===== -->
 <p class="grp">David as the standard &middot; the designations list, verified</p>
-
 <div class="v">
- <p class="ref">1 Kings 15:11 &middot; 2 Kings 18:3 &middot; 2 Kings 22:2 <em>— the formula</em></p>
- <blockquote><span class="vn">11</span>And Asa did that which was right in the eyes of the LORD,
- as did David his father.</blockquote>
- <blockquote><span class="vn">3</span>And he [Hezekiah] did that which was right in the sight of
- the LORD, according to all that David his father did.</blockquote>
- <blockquote><span class="vn">2</span>And he [Josiah] did that which was right in the sight of
- the LORD, and walked in all the way of David his father, and turned not aside to the right hand
- or to the left.</blockquote>
- <p class="cm">Read the three in a row and let the repetition do the work. Every king after is
- measured against David — not Moses, not Abraham. And here is the detail worth adding: these
- three, the only kings who get that praise without qualification, were <b>each the son of a
- wicked father</b>.</p>
+ <p class="ref">1 Kings 15:11 &middot; 2 Kings 18:3 &middot; 2 Kings 22:2 <em>&mdash; the formula</em></p>
+ <blockquote><span class="vn">11</span>And Asa did what was right in the eyes of the LORD, as his father David had done. <span class="brk">&bull;</span> <span class="vn">3</span>And he did what was right in the eyes of the LORD, just as his father David had done. <span class="brk">&bull;</span> <span class="vn">2</span>And he did what was right in the eyes of the LORD and walked in all the ways of his father David; he did not turn aside to the right or to the left.</blockquote>
+ <p class="cm">Read the three in a row and let the repetition do the work. Every king after is measured against David &mdash; not Moses, not Abraham. And here is the detail worth adding: these three, the only kings who get that praise unqualified, were <b>each the son of a wicked father</b>.</p>
 </div>
-
 <div class="v">
- <p class="ref">1 Kings 15:3 <em>— the formula in reverse</em></p>
- <blockquote><span class="vn">3</span>And he walked in all the sins of his father, which he had
- done before him: and his heart was not perfect with the LORD his God, as the heart of David his
- father.</blockquote>
- <p class="cm">The half people miss. David is the measuring stick for the <b>bad</b> kings too.
- Abijam is condemned by comparison to the same man Asa is praised by comparison to.</p>
+ <p class="ref">2 Kings 23:25 <em>&mdash; the highest praise of all</em></p>
+ <blockquote><span class="vn">25</span>Neither before nor after Josiah was there any king like him, who turned to the LORD with all his heart and with all his soul and with all his strength, according to all the Law of Moses.</blockquote>
+ <p class="cm">Josiah, who took the throne at eight. Worth saying out loud if you are correcting last week&rsquo;s point about nobody being king before thirty &mdash; five kings of Judah were younger, and this is what scripture says about the youngest but one.</p>
 </div>
-
 <div class="v">
- <p class="ref">1 Kings 15:5 <em>— the one exception, named</em></p>
- <blockquote><span class="vn">5</span>Because David did that which was right in the eyes of the
- LORD, and turned not aside from any thing that he commanded him all the days of his life, save
- only in the matter of Uriah the Hittite.</blockquote>
- <p class="cm">Use this instead of saying David never worshipped idols or stayed holy. It is
- tighter, it is scripture, and you can point at it. <b>All the days of his life, with one
- exception, and the exception is named.</b> Not hidden, not excused.</p>
+ <p class="ref">1 Kings 15:3 <em>&mdash; the formula in reverse</em></p>
+ <blockquote><span class="vn">3</span>And Abijam walked in all the sins that his father before him had committed, and his heart was not as fully devoted to the LORD his God as the heart of David his forefather had been.</blockquote>
+ <p class="cm">The half people miss. David is the measuring stick for the <b>bad</b> kings too. Abijam is condemned by comparison to the same man Asa is praised by comparison to.</p>
 </div>
-
-<!-- ===== THE MAN ===== -->
+<div class="v">
+ <p class="ref">1 Kings 15:5 <em>&mdash; the one exception, named</em></p>
+ <blockquote><span class="vn">5</span>For David had done what was right in the eyes of the LORD and had not turned aside from anything the LORD commanded all the days of his life, except in the matter of Uriah the Hittite.</blockquote>
+ <p class="cm">Use this rather than saying David never worshipped idols or stayed holy. It is tighter, it is scripture, and you can point at it. <b>All the days of his life, with one exception, and the exception is named.</b> Not hidden, not excused.</p>
+</div>
 <p class="grp">The man himself</p>
-
 <div class="v">
- <p class="ref">1 Kings 1:6 <em>— the father he was</em></p>
- <blockquote><span class="vn">6</span>And his father had not displeased him at any time in
- saying, Why hast thou done so? and he also was a very goodly man; and his mother bare him after
- Absalom.</blockquote>
- <p class="plain">NIV: <em>had never rebuked him by asking, Why do you behave as you do?</em>
- NLT: <em>had never disciplined him at any time.</em></p>
- <p class="cm">About Adonijah specifically, though commentators extend it to the rest. The
- sharpest version of the point: David had <b>already lived through Absalom's rebellion</b> and
- still did not correct this son. Put it beside the standard verses above and you have the whole
- honest picture — the man every later king is measured against did not manage his own house.</p>
+ <p class="ref">Acts 2:29&ndash;30 <em>&mdash; David called a prophet</em></p>
+ <blockquote><span class="vn">29</span>Brothers, I can tell you with confidence that the patriarch David died and was buried, and his tomb is with us to this day. <span class="vn">30</span>But he was a prophet and knew that God had promised him on oath that He would place one of his descendants on his throne.</blockquote>
+ <p class="cm">The prophet reference for your roles list &mdash; <b>Acts 2, not Acts 21</b>. Peter preaching at Pentecost. Notice &ldquo;to this day&rdquo; turns up here too, doing exactly the job it does in Joshua and Judges.</p>
 </div>
-
 <div class="v">
- <p class="ref">1 Chronicles 29:28 <em>— how it ends</em></p>
- <blockquote><span class="vn">28</span>And he died in a good old age, full of days, riches, and
- honour: and Solomon his son reigned in his stead.</blockquote>
- <p class="cm">The phrase is <b>full of days</b>, and only a handful of people in scripture get
- it — Abraham, Isaac, Job. This is where your closing lands: a full life and a long life are not
- the same thing. Some people get a hundred years and you would not call it full. Some get far
- fewer and you look at what they did with them.</p>
+ <p class="ref">1 Kings 1:6 <em>&mdash; the father he was</em></p>
+ <blockquote><span class="vn">6</span>(His father had never once reprimanded him by saying, “Why do you act this way?” Adonijah was also very handsome, born next after Absalom.)</blockquote>
+ <p class="niv"><b>In your NIV:</b> &ldquo;had never rebuked him by asking, Why do you behave as you do?&rdquo;</p>
+ <p class="cm">About Adonijah specifically, though commentators extend it to the rest of the children. The sharpest version of the point: David had <b>already lived through Absalom&rsquo;s rebellion</b> and still did not correct this son.</p>
+ <p class="cm">Put it beside the standard verses above and you have the whole honest picture. The man every later king is measured against did not manage his own house.</p>
 </div>
-
+<div class="v">
+ <p class="ref">1 Chronicles 29:28 <em>&mdash; how it ends</em></p>
+ <blockquote><span class="vn">28</span>He died at a ripe old age, full of years, riches, and honor, and his son Solomon reigned in his place.</blockquote>
+ <p class="plain">The King James has &ldquo;full of days, riches, and honour.&rdquo; Either way the phrase is <em>full</em>, not &ldquo;full and honest.&rdquo;</p>
+ <p class="cm">Only a handful of people in scripture are described this way &mdash; Abraham, Isaac, Job, David. This is where your closing lands: <b>a full life and a long life are not the same thing.</b></p>
+</div>
+<div class="chk">
+<h3>Your list &mdash; all 22 accounted for</h3>
+<ul>
+<li>2 Samuel 5:1&ndash;12</li><li>2 Samuel 5:12</li><li>2 Samuel 2:12&ndash;32</li>
+<li>2 Samuel 3</li><li>2 Samuel 3:39</li><li>2 Samuel 4</li><li>2 Samuel 9</li>
+<li>2 Samuel 8:15</li><li>1 Chronicles 11:6</li><li>1 Chronicles 12:38&ndash;40</li>
+<li>1 Chronicles 2:16</li><li>1 Chronicles 29:28</li><li>1 Samuel 16:13&ndash;14</li>
+<li>1 Samuel 17:34&ndash;37</li><li>1 Samuel 30:21&ndash;25</li><li>Deuteronomy 17:14&ndash;20</li>
+<li>Joshua 20:7</li><li>Joshua 15:63 &middot; Judges 1:21</li><li>Luke 2:4, 11</li>
+<li>Matthew 21:14</li><li>Acts 2:29&ndash;30</li><li>1 Kings 15:5</li>
+</ul>
+</div>
 <footer>
-King James Version, 1611/1769, public domain. Bracketed names in 2 Kings 18:3 and 22:2 are added
-for clarity; &ldquo;he shall be chief and captain&rdquo; in 2 Samuel 5:8 is supplied from
-1 Chronicles 11:6, as the KJV margin notes. Modern-translation wordings quoted under
-1 Kings 1:6 and 2 Samuel 8:15 are short phrases given for comparison.
+Scripture quotations are from the Holy Bible, Berean Standard Bible, BSB, produced in cooperation
+with Bible Hub, Discovery Bible, OpenBible.com and the Berean Bible Translation Committee. This
+text of God&rsquo;s Word has been dedicated to the public domain. Attribution is appreciated but
+not required.
+<br><br>
+Long references are given in full except 2 Samuel 2, 3, 4 and 9 and Deuteronomy 17, where the
+pivotal verses are printed and the chapter reference stands for the rest.
 </footer>
 </div>
 </body>
