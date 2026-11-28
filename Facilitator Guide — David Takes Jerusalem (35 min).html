@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Facilitator Guide — David Takes Jerusalem (35 min)</title>
+<style>
+:root{
+  --paper:#f6f1e7; --paper2:#efe7d8; --card:#fffdf8; --ink:#241f19; --ink2:#4a4237;
+  --ink3:#7c7265; --rule:#ddd2bd; --rust:#9a3d25; --pine:#2d5a50; --ochre:#8a6714;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;
+  background-image:radial-gradient(#241f19 1px,transparent 1px);background-size:3px 3px}
+.sans{font-family:var(--sans)}
+.tnum{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+/* clock bar */
+header{position:sticky;top:0;z-index:30;background:rgba(246,241,231,.93);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;gap:18px;height:62px}
+.clock{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:26px;font-weight:600;
+  letter-spacing:-.5px;min-width:86px}
+.clock.over{color:var(--rust)}
+.btn{font-family:var(--sans);font-size:12px;letter-spacing:.04em;padding:7px 13px;cursor:pointer;
+  background:var(--card);border:1px solid var(--rule);color:var(--ink2);transition:.12s}
+.btn:hover{border-color:var(--rust);color:var(--rust)}
+.btn.primary{background:var(--rust);border-color:var(--rust);color:#fffdf8}
+.btn.primary:hover{opacity:.88;color:#fffdf8}
+.track{flex:1;height:4px;background:var(--rule);position:relative;overflow:hidden;min-width:60px}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--rust);width:0%;transition:width .4s linear}
+.nowlbl{font-family:var(--sans);font-size:11px;color:var(--ink3);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:230px}
+
+/* masthead */
+.mast{padding:52px 0 0}
+.kick{font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--rust);margin-bottom:16px}
+h1{font-size:clamp(2.1rem,5vw,3.1rem);line-height:1.05;margin:0 0 10px}
+.sub{font-size:1.1rem;color:var(--rust);margin:0 0 20px}
+.obj{background:var(--card);border:1px solid var(--rule);box-shadow:3px 3px 0 rgba(36,31,25,.045);
+  padding:20px 22px;max-width:760px;margin-top:8px}
+.obj h2{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink3);margin:0 0 10px;font-weight:600}
+.obj p{margin:0;font-size:1.03rem;line-height:1.62;color:var(--ink2)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;font-family:var(--sans);font-size:11.5px;
+  color:var(--ink3);border-top:1px solid var(--rule);margin-top:26px;padding-top:16px}
+.meta b{color:var(--ink2);font-weight:500}
+
+.cols{display:flex;gap:44px;align-items:flex-start;margin-top:40px;padding-bottom:90px}
+main{flex:1;min-width:0;max-width:800px}
+aside{width:272px;flex:none;position:sticky;top:62px;max-height:calc(100vh - 62px);
+  overflow-y:auto;padding:4px 2px 60px}
+@media(max-width:1000px){.cols{display:block}aside{width:auto;position:static;max-height:none;margin-top:52px}}
+
+.rule{display:flex;align-items:center;gap:14px;margin:40px 0 26px}
+.rule span{font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+.rule i{flex:1;height:1px;background:var(--rule)}
+
+/* segments */
+.seg{border-top:1px solid var(--rule);padding:22px 0 24px;transition:.2s}
+.seg.active{border-top-color:var(--rust);background:linear-gradient(90deg,rgba(154,61,37,.05),rgba(154,61,37,0) 70%);
+  margin:0 -16px;padding-left:16px;padding-right:16px}
+.seg.done{opacity:.52}
+.seghd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.at{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;
+  color:var(--rust);min-width:50px}
+.seg h3{margin:0;font-size:1.32rem;line-height:1.2;flex:1;min-width:200px}
+.dur{font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink3);border:1px solid var(--rule);padding:2px 7px}
+.seg.active .dur{border-color:var(--rust);color:var(--rust)}
+.beat{font-size:1.01rem;line-height:1.62;color:var(--ink2);margin:0 0 12px}
+.say{border-left:3px solid var(--rust);padding:3px 0 3px 16px;margin:14px 0;font-size:1.06rem;
+  line-height:1.58;color:var(--ink)}
+.say em{font-family:var(--sans);font-style:normal;font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--rust);display:block;margin-bottom:6px}
+.doing{margin:12px 0 0;padding:0;list-style:none}
+.doing li{display:flex;gap:11px;align-items:flex-start;padding:5px 0;font-size:.99rem;line-height:1.55;color:var(--ink2)}
+.doing li::before{content:"";flex:none;width:5px;height:5px;background:var(--pine);border-radius:50%;margin-top:9px}
+.askbox{background:var(--paper2);border:1px solid var(--rule);padding:13px 16px;margin:14px 0 0}
+.askbox .lbl{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ochre);margin-bottom:6px}
+.askbox p{margin:0 0 6px;font-size:1.02rem;line-height:1.5}
+.askbox .hear{font-family:var(--sans);font-size:11.5px;color:var(--ink3);line-height:1.5;margin:0}
+.warn{font-family:var(--sans);font-size:11.5px;line-height:1.55;color:var(--ink3);
+  border-top:1px dashed var(--rule);margin-top:14px;padding-top:10px}
+.warn b{color:var(--rust);font-weight:600}
+
+/* side cards */
+.card{background:var(--card);border:1px solid var(--rule);padding:16px 17px;margin-bottom:20px}
+.card h4{font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink3);margin:0 0 11px;font-weight:600}
+.cut{list-style:none;margin:0;padding:0;counter-reset:c}
+.cut li{counter-increment:c;display:flex;gap:10px;align-items:flex-start;padding:7px 0;
+  border-top:1px solid var(--rule);font-size:.93rem;line-height:1.45;color:var(--ink2);cursor:pointer}
+.cut li:first-child{border-top:none}
+.cut li::before{content:counter(c);font-family:var(--sans);font-size:10px;color:var(--rust);
+  flex:none;width:12px;margin-top:4px;font-variant-numeric:tabular-nums}
+.cut li.struck{opacity:.45;text-decoration:line-through;text-decoration-color:var(--rule)}
+.cut .mins{font-family:var(--sans);font-size:10px;color:var(--ink3);white-space:nowrap}
+.saved{font-family:var(--sans);font-size:11px;color:var(--rust);margin-top:11px;
+  border-top:1px solid var(--rule);padding-top:9px}
+.mlist{list-style:none;margin:0;padding:0}
+.mlist li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:.92rem;line-height:1.45;color:var(--ink2)}
+.mlist input{margin-top:4px;accent-color:var(--rust);flex:none}
+.dont li{padding:6px 0;border-top:1px solid var(--rule);font-size:.9rem;line-height:1.45;color:var(--ink2)}
+.dont li:first-child{border-top:none}
+.dont b{color:var(--rust);font-weight:600}
+.dont{list-style:none;margin:0;padding:0}
+footer{border-top:1px solid var(--rule);margin-top:50px;padding:18px 0 40px;
+  font-family:var(--sans);font-size:11px;color:var(--ink3);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media print{
+  header,aside,.btn,.track{display:none}
+  body::before{display:none}
+  .cols{display:block}
+  .seg{break-inside:avoid;opacity:1!important}
+  .seg.active{background:none;margin:0;padding-left:0;padding-right:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="clock tnum" id="clock">0:00</div>
+    <button class="btn primary" id="go">Start</button>
+    <button class="btn" id="reset">Reset</button>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="nowlbl sans" id="nowlbl">35:00 total &middot; not started</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="mast">
+    <div class="kick">Facilitator guide &middot; 35 minutes</div>
+    <h1>David Takes Jerusalem</h1>
+    <p class="sub">2 Samuel 5:1&ndash;12, with 2 Samuel 2&ndash;4 as backstory</p>
+    <div class="obj">
+      <h2>Objective</h2>
+      <p>By the end of 35 minutes the room can say why David chose Jerusalem, why Joab had to
+      win the commander&rsquo;s job in public instead of keeping it, and what 2 Samuel 5:12 says
+      a position is actually for. And they want to go read verses 13 to 25 on their own.</p>
+    </div>
+    <div class="meta">
+      <span><b>Spine</b> &nbsp;One puzzle, opened at minute zero, closed at minute nineteen</span>
+      <span><b>Check</b> &nbsp;Minute 13</span>
+      <span><b>Segments</b> &nbsp;10</span>
+      <span><b>Cuttable</b> &nbsp;about 8:45</span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <main id="run">
+      <div class="rule"><i></i><span>Run sheet</span><i></i></div>
+      <div id="segs"></div>
+
+      <div class="rule"><i></i><span>Questions you are asking</span><i></i></div>
+      <ol class="beat" style="padding-left:20px">
+        <li style="margin-bottom:7px">What was this city called before it was Jerusalem? <span class="sans" style="font-size:11.5px;color:var(--ink3)">(minute 3, warm-up)</span></li>
+        <li style="margin-bottom:7px">David&rsquo;s own commander just murdered the man who was going to hand him ten tribes. What can David do about it? <span class="sans" style="font-size:11.5px;color:var(--ink3)">(minute 13, the real check)</span></li>
+        <li style="margin-bottom:7px">What is the covenant they make with him at Hebron? <span class="sans" style="font-size:11.5px;color:var(--ink3)">(minute 3; the point is that it is <em>not</em> the divine covenant)</span></li>
+        <li style="margin-bottom:7px">Why this city? He already had Hebron. <span class="sans" style="font-size:11.5px;color:var(--ink3)">(minute 19)</span></li>
+        <li style="margin-bottom:7px">What is the difference between character and reputation? <span class="sans" style="font-size:11.5px;color:var(--ink3)">(backup, if the room goes flat)</span></li>
+      </ol>
+    </main>
+
+    <aside>
+      <div class="card">
+        <h4>Cut list &mdash; ranked</h4>
+        <ul class="cut" id="cuts"></ul>
+        <div class="saved" id="saved">Nothing cut yet</div>
+      </div>
+
+      <div class="card">
+        <h4>Backup move</h4>
+        <p class="beat" style="font-size:.95rem;margin:0">If the room goes flat around minute 20, stop
+        and ask what the difference is between character and reputation. Take two answers, then give
+        the pair: character is who you really are, reputation is who people say you are. David spent
+        three chapters guarding both, and he needed both to get those ten tribes. Then go straight
+        back into the run sheet.</p>
+      </div>
+
+      <div class="card">
+        <h4>Before you teach the palace</h4>
+        <p class="beat" style="font-size:.95rem;margin:0 0 9px">Your note says Hiram&rsquo;s gift was
+        a bad thing and you could not remember why. Worth knowing before you stand up: the plain
+        sense of the passage runs the other way. Several translations head the section
+        &ldquo;Hiram&rsquo;s Recognition of David,&rdquo; and Matthew Henry reads it as the house being
+        no worse for having been built by the sons of the stranger, pointing at Isaiah 60:10.
+        The narrative uses the foreign king&rsquo;s arrival as evidence God has established David,
+        which is the setup for your own main verse.</p>
+        <p class="beat" style="font-size:.95rem;margin:0">The critical reading is real but it is a
+        minority one, and it belongs to Solomon rather than to David. Hiram stayed an ally.
+        What undoes Solomon in 1 Kings 11 is foreign wives, not Tyrian cedar. Raise it as a
+        question for next week, not a verdict today.</p>
+      </div>
+
+      <div class="card">
+        <h4>If you have 90 seconds spare</h4>
+        <ul class="dont">
+          <li><b>David and Adam.</b> God asks Adam what he did and Adam blames Eve, and really blames God for giving her to him. David owned it, repented, took the punishment, and it never separated him from God. Then he wrote a psalm about it.</li>
+          <li><b>Correct last week.</b> You said a man could not be king before thirty. Five kings of Judah were younger: Joash at 7, Josiah at 8, Manasseh at 12, Uzziah at 16, Jehoiachin at 18. Josiah is the one 2 Kings 23:25 says there was never another like.</li>
+          <li><b>1 Kings 15:5.</b> David did what was right all the days of his life, except in the matter of Uriah the Hittite. One exception, named.</li>
+          <li><b>The children.</b> Nineteen sons by his wives, plus unnamed sons by concubines, plus Tamar (1 Chronicles 3:1&ndash;9). The Jerusalem list sits in 2 Samuel 5:13&ndash;16, which is inside the homework you are setting them.</li>
+          <li><b>The Spirit.</b> 1 Samuel 16. It comes on David in verse 13; it departs from Saul in verse 14. Back to back.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>The benchmark list checks out</h4>
+        <p class="beat" style="font-size:.95rem;margin:0 0 9px">You said you pulled this from an AI,
+        so here it is confirmed from the commentaries. The Reformation Study Bible note on
+        2 Kings 18:3 puts it in those words: David&rsquo;s reign is the standard by which all other
+        reigns are judged. Your three examples are exact, Asa in 1 Kings 15:11, Hezekiah in
+        2 Kings 18:3, Josiah in 2 Kings 22:2.</p>
+        <p class="beat" style="font-size:.95rem;margin:0 0 9px">Two things worth adding. The formula
+        runs negative too: Abijam&rsquo;s heart was not right with God, as the heart of David his
+        father was (1 Kings 15:3). And the three kings who get the unqualified version of that
+        praise, Asa, Hezekiah and Josiah, were each the son of a wicked father.</p>
+        <p class="beat" style="font-size:.95rem;margin:0">One word to change. Use <b>standard</b>,
+        which is the sourced term, rather than benchmark or blueprint. And rather than
+        &ldquo;never worshipped idols and remained holy,&rdquo; use the Bible&rsquo;s own sentence:
+        he did what was right all the days of his life, except in the matter of Uriah
+        (1 Kings 15:5). Tighter, and you can point at it.</p>
+      </div>
+
+      <div class="card">
+        <h4>&ldquo;Full of days,&rdquo; not &ldquo;full and honest&rdquo;</h4>
+        <p class="beat" style="font-size:.95rem;margin:0">1 Chronicles 29:28: he died in a good old
+        age, full of days, riches, and honour. Honour, not honest. The same formula marks the
+        handful of others, Abraham in Genesis 25:8, Isaac in Genesis 35:29, Job at the end of his
+        book. That is the phrase your &ldquo;lived a full life&rdquo; point rests on, so get the
+        wording right before you say it.</p>
+      </div>
+
+      <div class="card">
+        <h4>Your conclusion list, mapped</h4>
+        <p class="beat" style="font-size:.95rem;margin:0 0 9px">Ten points is too many to read out.
+        You do not need to: four of them are already the spine of what you are teaching, so name
+        them as you arrive rather than stacking them at the end.</p>
+        <ul class="dont">
+          <li><b>Listen to God and wait on His timing</b> &rarr; take-home one, minute 29</li>
+          <li><b>Open to help from unexpected sources</b> &rarr; Hiram, minute 26. This is the line that settles the palace question</li>
+          <li><b>Victory comes from God; the only explanation for our successes is God</b> &rarr; verse 12, take-home three</li>
+          <li><b>Your need of the Good Shepherd</b> &rarr; verse 2, minute 3, where he is told to feed the flock</li>
+        </ul>
+        <p class="beat" style="font-size:.95rem;margin:9px 0 0">The list came from Sister Simmons.
+        If you read any of it close to word for word, say whose it is. Costs you four seconds and
+        it is the kind of thing people remember about a teacher.</p>
+      </div>
+
+      <div class="card">
+        <h4>Do not say</h4>
+        <ul class="dont">
+          <li><b>Samuel</b> for the son undone by foreign alignment. Solomon.</li>
+          <li><b>&ldquo;Full and honest.&rdquo;</b> Full of days, riches, and honour.</li>
+          <li><b>Benchmark</b> or <b>blueprint</b>. The sourced word is standard.</li>
+          <li><b>Seventeen to nineteen</b> children. Nineteen sons is the countable figure; the rest are unnumbered.</li>
+          <li><b>Three years</b> for the celebration. Three days.</li>
+          <li><b>Gibeon</b> for Saul&rsquo;s capital. It was Gibeah. Gibeon is where the armies met at the pool.</li>
+          <li><b>Abner&rsquo;s brother</b> for Asahel. He was Joab&rsquo;s brother, which is the whole motive.</li>
+          <li><b>Acts 21</b> for David as prophet. Acts 2:29&ndash;30.</li>
+          <li><b>Three hundred</b> at the pool. Three hundred and sixty.</li>
+          <li><b>Samuel and Chronicles were one book.</b> Each was one book on its own, not one together.</li>
+          <li><b>Certainty</b> about the shaft. Say likely route.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Materials</h4>
+        <ul class="mlist">
+          <li><input type="checkbox"><span>Bible, tabbed at 2 Samuel 2, 3, 4, 5 and 1 Chronicles 11</span></li>
+          <li><input type="checkbox"><span>Board or large paper</span></li>
+          <li><input type="checkbox"><span>Written out in front of you: 2 Sam 3:39, 1 Chr 11:6, 2 Sam 5:12, Matt 21:14</span></li>
+          <li><input type="checkbox"><span>Timer where you can see it, not where they can</span></li>
+          <li><input type="checkbox"><span>Handout with every reference, so you never read one out twice</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>On the board before they arrive</h4>
+        <ul class="mlist">
+          <li><input type="checkbox"><span>&ldquo;Why offer a job that is already filled?&rdquo;</span></li>
+          <li><input type="checkbox"><span>Jebus &rarr; Jerusalem</span></li>
+          <li><input type="checkbox"><span>Anointed 3&times;: ~10&ndash;15 &middot; 30 &middot; 37</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Built from four recordings: the study session, the prep review, the backstory session, the verse walk-through, the designations notes, and the conclusion list.</span>
+    <span>References verified against the text.</span>
+  </footer>
+</div>
+
+<script>
+const SEGS=[
+ {at:0,dur:3,t:"The puzzle",
+  say:"Before David ever goes into Jerusalem, he makes an offer to his whole army. Whoever gets up through the water system and opens that gate from the inside is going to be my commander. Here is my problem with that. David already had a commander. Joab. His own nephew. Had the job for years. So why is it suddenly up for grabs?",
+  beats:["Do not answer it. Let it sit.","Write the question where they can see it and leave it up for the whole lesson.","This is the spine. Everything you do until minute nineteen is answering this one question, and they should feel that."]},
+ {at:3,dur:4,t:"Verses 1 to 5: who showed up, and what they asked him to be",
+  say:"All the tribes come to Hebron and they say two things to him. We are your own flesh and blood. And even back when Saul was king, you were the one leading us out and bringing us in.",
+  beats:["Verse 2 is the shepherd charge, and it is in your primary text: you shall feed my people Israel, and you shall be ruler over Israel. Point at the word feed. He is being handed a flock, not a throne.","Verse 3: all the elders come and make a covenant with him. Ask the room what that covenant is, then tell them what it is not. This is not the divine covenant. That one comes in chapter seven. This is a kingship covenant, two ways: they make him king, and he commits to being a good and fair king to them.","Verses 4 and 5, quickly: thirty years old at the start, forty years in all. Seven and a half of those in Hebron over Judah, the other thirty-three in Jerusalem over everybody.","If you want the scale of the gathering, 1 Chronicles 12:38 to 40 has it. Thousands from every tribe, three days of eating and drinking, provisions brought by their own families. Three days, not three years."],
+  ask:"What is the covenant they make with him here?",
+  hear:"The useful answer is the one that distinguishes it from the divine covenant. If they jump to chapter seven, that is a good wrong answer, so use it."},
+ {at:7,dur:6,t:"Backstory sprint: 2 Samuel 2 to 4",
+  say:"To answer that commander question, we have to go back before we go forward. Three chapters back.",
+  beats:["Four beats, ninety seconds each. Keep moving; do not settle anywhere.","ONE. Saul dies. David is king of Judah only. Abner, Saul's old commander, props up Saul's last surviving son as king over everybody else. A puppet, and Abner is the real power.","TWO. The two armies meet at the pool of Gibeon. Twelve men a side. Every one of them has the same idea at the same instant and all twenty-four kill each other on the spot. That starts the war. In the fighting Asahel, Joab's brother and the fastest man on the field, chases Abner. Abner warns him off twice. He will not stop. Abner kills him.","THREE. Abner's own puppet king accuses him of making a move on the throne. Abner is insulted, switches sides, and offers to bring all ten northern tribes over to David. He comes to Hebron, they make peace, and David sends him away alive.","FOUR. Joab gets back from a raid, hears about it, and acts on his own. Calls Abner back, takes him aside at the city gate, kills him. Revenge for Asahel. At the gate of a city of refuge, the one place a man was supposed to be safe from exactly that."],
+  warn:"This is the segment that will run long. If you are past minute 13 when you finish beat four, start cutting from the list."},
+ {at:13,dur:2,t:"Check for understanding",
+  say:"So David's own commander has just murdered the man who was about to hand him ten tribes. What can David do about it?",
+  beats:["Let them work at it. Two or three answers.","Then read 2 Samuel 3:39 out loud: he is weak that day even though he is the anointed king, the sons of Zeruiah are too hard for him, and the Lord will have to repay the evildoer.","Zeruiah was David's sister. Joab is his nephew. A family problem and a political problem at the same time."],
+  ask:"What can David do about Joab?",
+  hear:"Listening for: cannot punish him, cannot fire him, too strong, it is family. If nobody gets there in ninety seconds, say it yourself and move. Do not stall here."},
+ {at:15,dur:4,t:"The payoff: verses 6 to 8",
+  say:"Now back to the gate at Jerusalem. David cannot fire Joab. He cannot punish Joab. So what does he do? He makes him win it. Out loud, in front of the whole army, on terms nobody inherits.",
+  beats:["1 Chronicles 11:6: whoever strikes the Jebusites first shall be chief and commander. Joab went up first, and so he became chief.","Say the second half too, because it is the cleaner answer. Joab had been running Judah's army. What is on offer at Jerusalem is command of a united Israel. A bigger job, not the same job.","The shaft: the stronghold was sealed and the Gihon spring was the only fresh water. A vertical shaft ran down from inside the city to reach it. If your Bible says gutter, that is the same word.","Say likely route, not certain route. The Hebrew word and the archaeology are both argued over.","Close the loop out loud. The question on the board gets answered, by you, in one sentence."]},
+ {at:19,dur:4,t:"Why Jerusalem: verse 9",
+  say:"He already had a capital. Hebron. Why move?",
+  beats:["Central, and reachable from both north and south.","Politically neutral. Not inside Judah, his own tribe. After seven years of civil war against the north he cannot afford a capital that lets anyone say he is playing favorites.","Fortified, and the cereal line lands here: when the box says fortified, they added something to it. Vitamins. Same word for a city. They added to it. More stone, heavier walls.","Verse 9 names the Millo, a large stone and earth terrace structure the Jebusites had already built. David builds out from it. He did not start from nothing; he inherited their engineering and extended it.","Which is why the Jebusites felt safe enough to taunt him. They said their lame and their blind could hold it."],
+  ask:"Why this city? Why not stay in Hebron?",
+  hear:"If they only get 'it was strong,' push for the political answer. That is the one worth four minutes."},
+ {at:23,dur:3,t:"The lame and the blind",
+  say:"After he takes the city David says something hard, and it turns into a saying people repeat for generations. The blind and the lame shall not come into the house.",
+  beats:["It became a proverb, and people misused it, to keep the disabled out of the temple and out of ordinary life. Say plainly that they should not have.","The irony is inside David's own story. Mephibosheth, Jonathan's son and Saul's grandson, was lame, and David gave him a permanent seat at his own table. Say grandson out loud; two men carry that name.","Matthew 21:14. The blind and the lame came to Jesus in the temple and he healed them. Not softened. Overturned."]},
+ {at:26,dur:3,t:"Hiram, the palace, and verse 12",
+  say:"The chapter ends with a foreign king sending cedar, carpenters and masons, and building David a palace. And the very next thing the text says is that David knew the Lord had established him as king for the sake of his people.",
+  beats:["Hiram of Tyre, in what is now Lebanon. He stayed an ally into Solomon's reign.","Several translations head this section Hiram's Recognition of David, and that is how the narrative uses it. The foreign king showing up is evidence that God has established him. It is the setup for verse 12, not a warning.","Verse 12 is your main verse, so land it here: when God gives you something great, it is not just for you. A gift or a skill is not something you keep. David understood the throne the same way.","Hold the harder reading for next week rather than arguing it today. Say: a foreign alliance built this house, and foreign alliances are what eventually undo his son Solomon. Keep that in mind when we get there.","Your own conclusion list already answers this, and it is the cleanest line you have: trusting God\u2019s sovereignty means being open to receiving help from unexpected sources. Hiram is the unexpected source. Use that sentence here and the tension disappears."],
+  warn:"Do not teach the palace as a mistake. See the note in the sidebar; the plain sense of the passage runs the other way, and arguing it here would cut against your own main verse."},
+ {at:29,dur:3,t:"The three things to take home",
+  say:"Three things out of this chapter, and then I am letting you go.",
+  beats:["ONE, wait on the Lord. Three anointings, more than twenty years between the first and the last. If he had been made king at twelve, God would not have had those years to shape him into a man who could hold it. We are a microwave generation. That is not how this works.","TWO, when you are in the right you do not have to argue. The Jebusites talked trash from the wall. David did not talk back. He went. He already knew from verse ten that the Lord was with him.","THREE, verse twelve. The position was for the people, not for him. With great power comes great responsibility, and Spider-Man got that from the Bible."],
+  warn:"Ninety seconds each, and you are probably behind by now. Application one compresses best; most of them have heard it."},
+ {at:32,dur:3,t:"Close: the standard, and a full life",
+  say:"Here is what I want you to carry out of this chapter. Every king who comes after David gets measured against him. Not against Moses. Not against Abraham. Against David.",
+  beats:["Give them the formula and let them hear it repeat. Asa did what was right in the eyes of the Lord, as David his father. Hezekiah, according to all that David his father had done. Josiah, and walked in all the way of David his father.","It cuts the other way too, and that is the half people miss. Abijam's heart was not right with God, as the heart of David his father was. David is the measuring stick for the bad kings as much as the good ones.","Worth saying out loud: the three kings who get that unqualified praise, Asa, Hezekiah and Josiah, were every one of them the son of a wicked father. Nobody is locked into what they came from.","And run it the other direction, because it is the honest half. The man every later king gets measured against was a father whose own sons went wrong. 1 Kings 1:6 says of Adonijah that David had never once rebuked him, never even asked him why he was doing what he did. The standard for kings did not manage his own house. Good fathers produce bad sons and bad fathers produce good ones. Nobody is locked in, either way.","Then the last thing. When David dies the text says he died in a good old age, full of days, riches, and honour. Only a handful of people in scripture get described that way. Abraham. Isaac. Job. David.","A full life is not the same as a long one. Some people get a hundred years and it is not full. Some get far fewer and you look at what they did with them and you think, that was a full life.","Send them out: we stopped at verse twelve, the chapter does not. Read thirteen through twenty-five. Twice the Philistines come, twice he asks God what to do, and twice God answers differently. Come back and tell me why."],
+  warn:"If you are over time, the three-wicked-fathers line is the one to keep and the full-life reflection is the one to hold for next week. Do not rush the full-life part; delivered fast it lands as a platitude."}
+];
+
+const CUTS=[
+ {t:"Michal and the husband who followed her weeping",m:"2:00"},
+ {t:"Application one down to two sentences",m:"1:30"},
+ {t:"Verses 4 and 5, the reign lengths. Put them on the handout.",m:"1:00"},
+ {t:"Who wrote Samuel; Chronicles after the exile",m:"1:00"},
+ {t:"The Millo",m:"0:45"},
+ {t:"The cereal illustration, down to one sentence",m:"0:45"},
+ {t:"The aside about what dogs meant back then",m:"0:45"},
+ {t:"The 1 Chronicles 12 crowd numbers",m:"0:30"},
+ {t:"The 360 and 19 casualty figures",m:"0:30"}
+];
+
+const TOTAL=35*60;
+const segsEl=document.getElementById("segs");
+segsEl.innerHTML=SEGS.map((s,i)=>{
+  const end=s.at+s.dur;
+  return `<div class="seg" data-i="${i}" data-start="${s.at*60}" data-end="${end*60}">
+    <div class="seghd">
+      <div class="at tnum">${s.at}:00</div>
+      <h3>${s.t}</h3>
+      <div class="dur">${s.dur} min &middot; to ${end}:00</div>
+    </div>
+    ${s.say?`<div class="say"><em>Say</em>${s.say}</div>`:""}
+    <ul class="doing">${s.beats.map(b=>`<li>${b}</li>`).join("")}</ul>
+    ${s.ask?`<div class="askbox"><div class="lbl">Ask</div><p>${s.ask}</p><p class="hear">${s.hear||""}</p></div>`:""}
+    ${s.warn?`<div class="warn"><b>Watch the clock.</b> ${s.warn}</div>`:""}
+  </div>`;
+}).join("");
+
+const cutsEl=document.getElementById("cuts");
+cutsEl.innerHTML=CUTS.map((c,i)=>`<li data-m="${c.m}"><span>${c.t}</span><span class="mins">${c.m}</span></li>`).join("");
+function toSec(m){const[a,b]=m.split(":").map(Number);return a*60+b}
+cutsEl.addEventListener("click",e=>{
+  const li=e.target.closest("li"); if(!li)return;
+  li.classList.toggle("struck");
+  let tot=0;[...cutsEl.children].forEach(x=>{if(x.classList.contains("struck"))tot+=toSec(x.dataset.m)});
+  const el=document.getElementById("saved");
+  el.textContent = tot===0 ? "Nothing cut yet"
+    : `Cut so far: ${Math.floor(tot/60)}:${String(tot%60).padStart(2,"0")} recovered`;
+});
+
+let t=0,run=null;
+const clock=document.getElementById("clock"),fill=document.getElementById("fill"),
+      lbl=document.getElementById("nowlbl"),go=document.getElementById("go");
+function fmt(s){const m=Math.floor(Math.abs(s)/60),x=Math.abs(s)%60;
+  return (s<0?"-":"")+m+":"+String(x).padStart(2,"0")}
+function paint(){
+  clock.textContent=fmt(t);
+  clock.classList.toggle("over",t>TOTAL);
+  fill.style.width=Math.min(100,(t/TOTAL)*100)+"%";
+  let cur=null;
+  document.querySelectorAll(".seg").forEach(el=>{
+    const a=+el.dataset.start,b=+el.dataset.end;
+    const active=t>=a&&t<b, done=t>=b;
+    el.classList.toggle("active",active&&run!==null||active&&t>0);
+    el.classList.toggle("done",done);
+    if(active)cur=el;
+  });
+  if(t===0){lbl.textContent="35:00 total · not started"}
+  else if(cur){
+    const left=(+cur.dataset.end)-t;
+    lbl.textContent=cur.querySelector("h3").textContent+" · "+fmt(left)+" left";
+  } else {lbl.textContent=t>=TOTAL?"Over time":"—"}
+}
+go.onclick=()=>{
+  if(run){clearInterval(run);run=null;go.textContent="Resume";go.classList.remove("primary")}
+  else{run=setInterval(()=>{t++;paint()},1000);go.textContent="Pause";go.classList.add("primary")}
+  paint();
+};
+document.getElementById("reset").onclick=()=>{
+  if(run){clearInterval(run);run=null}
+  t=0;go.textContent="Start";go.classList.add("primary");paint();
+};
+paint();
+</script>
+</body>
+</html>
