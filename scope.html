@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>What to Deliver, What to Drop — The City of David</title>
+<style>
+:root{--paper:#f6f1e7;--card:#fffdf8;--ink:#241f19;--ink2:#4a4237;--ink3:#7c7265;
+ --rule:#dcd3c2;--rust:#9a3d25;--pine:#2d5a50;--ochre:#8a6714;--grey:#9a948a;
+ --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+ --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+ -webkit-font-smoothing:antialiased}
+.sans{font-family:var(--sans)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.94);backdrop-filter:blur(6px);
+ border-bottom:1px solid var(--rule)}
+.bar .in{max-width:9in;margin:0 auto;padding:10px .4in;display:flex;gap:14px;align-items:center}
+.bar p{margin:0;font-family:var(--sans);font-size:11.5px;color:var(--ink3);flex:1}
+button{font-family:var(--sans);font-size:12px;padding:6px 14px;cursor:pointer;
+ background:var(--rust);border:1px solid var(--rust);color:#fffdf8}
+.wrap{max-width:9in;margin:24px auto 70px;padding:0 .4in}
+.kick{font-family:var(--sans);font-size:10px;letter-spacing:.21em;text-transform:uppercase;
+ color:var(--rust);margin:0 0 11px}
+h1{font-size:28px;line-height:1.1;margin:0 0 14px}
+.thesis{background:var(--card);border:1.5px solid var(--rust);padding:14px 17px;margin:0 0 8px}
+.thesis .lbl{font-family:var(--sans);font-size:9px;letter-spacing:.17em;text-transform:uppercase;
+ color:var(--rust);margin-bottom:6px}
+.thesis p{margin:0;font-size:16px;line-height:1.45;color:var(--ink)}
+.thesis p + p{margin-top:7px;font-size:13.5px;color:var(--ink2)}
+h2{font-family:var(--sans);font-size:10px;letter-spacing:.17em;text-transform:uppercase;
+ margin:30px 0 4px;padding-bottom:6px;border-bottom:1.5px solid var(--ink)}
+h2 span{float:right;letter-spacing:.04em;color:var(--ink3);text-transform:none;font-size:10.5px}
+.hint{font-family:var(--sans);font-size:11.5px;color:var(--ink3);margin:7px 0 10px;line-height:1.5}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 10px 7px 0;vertical-align:top;border-top:1px solid var(--rule);
+ font-size:14px;line-height:1.45;color:var(--ink2)}
+tr:first-child td{border-top:none}
+td.m{font-family:var(--sans);font-size:11px;color:var(--rust);white-space:nowrap;width:42px;
+ font-variant-numeric:tabular-nums;padding-top:9px}
+td.w{color:var(--ink);width:31%;font-size:14px}
+.why{display:block;font-family:var(--sans);font-size:11px;color:var(--ink3);margin-top:2px;
+ line-height:1.45}
+.new{font-family:var(--sans);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
+ color:var(--pine);border:1px solid var(--pine);padding:1px 4px;margin-left:5px;white-space:nowrap}
+.drop td{color:var(--ink3)}
+.drop td.w{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--rule)}
+.tag{font-family:var(--sans);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
+ border:1px solid currentColor;padding:1px 5px;white-space:nowrap}
+.t-hand{color:var(--pine)}.t-hold{color:var(--ochre)}.t-next{color:var(--rust)}.t-gone{color:var(--grey)}
+.script{background:var(--card);border-left:3px solid var(--pine);padding:13px 16px;margin:11px 0}
+.script .who{font-family:var(--sans);font-size:9px;letter-spacing:.15em;text-transform:uppercase;
+ color:var(--ink3);margin-bottom:7px}
+.script p{margin:0;font-size:15px;line-height:1.52;color:var(--ink)}
+.script .after{font-family:var(--sans);font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.5}
+.words{width:100%;border-collapse:collapse}
+.words td{font-size:13.5px;padding:5px 10px 5px 0}
+.words td.no{color:var(--grey);text-decoration:line-through;text-decoration-color:var(--rule);width:27%}
+.words td.yes{color:var(--ink);width:27%}
+.words td.n{font-family:var(--sans);font-size:11px;color:var(--ink3)}
+.math{background:var(--card);border:1px solid var(--rule);padding:14px 17px;margin-top:28px}
+.math h3,.rule3 h3{font-family:var(--sans);font-size:9.5px;letter-spacing:.17em;
+ text-transform:uppercase;color:var(--ink3);margin:0 0 9px}
+.math td{font-size:13.5px}
+.math td.n{font-family:var(--sans);text-align:right;width:70px;
+ font-variant-numeric:tabular-nums;color:var(--ink)}
+.math .tot td{font-weight:600;color:var(--ink);border-top:1.5px solid var(--ink)}
+.warn{font-family:var(--sans);font-size:11.5px;line-height:1.55;color:var(--rust);margin:10px 0 0}
+.rule3{background:var(--card);border-left:3px solid var(--ochre);padding:12px 16px;margin-top:24px}
+.rule3 ol{margin:0;padding-left:19px;font-size:13.8px;line-height:1.6;color:var(--ink2)}
+.rule3 b{color:var(--ink)}
+.drill{background:var(--card);border:1.5px solid var(--pine);padding:14px 17px;margin-top:24px}
+.drill h3{font-family:var(--sans);font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;
+ color:var(--pine);margin:0 0 9px}
+.drill p{margin:0 0 7px;font-size:14px;line-height:1.52;color:var(--ink2)}
+.drill b{color:var(--ink)}
+footer{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule);
+ font-family:var(--sans);font-size:10.5px;color:var(--ink3);line-height:1.6}
+@media print{
+ @page{size:letter;margin:.5in}
+ body{background:#fff}.bar{display:none}.wrap{max-width:none;margin:0;padding:0}
+ h2{break-after:avoid}tr{break-inside:avoid}.math,.rule3,.drill,.script{break-inside:avoid}
+}
+</style>
+
+<style id="xnav-css">
+#xnav{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#efe7d8;border-bottom:1px solid #d8ccb6;padding:0;position:relative;z-index:60}
+#xnav .xin{max-width:1340px;margin:0 auto;padding:7px 20px;display:flex;align-items:center;
+ gap:5px;flex-wrap:wrap}
+#xnav .xlbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#7c7265;
+ margin-right:9px;white-space:nowrap}
+#xnav a{font-size:11.5px;color:#4a4237;text-decoration:none;padding:3px 9px;
+ border:1px solid transparent;border-radius:2px;white-space:nowrap}
+#xnav a:hover{border-color:#c9bca2;color:#9a3d25;background:#fffdf8}
+#xnav span.cur{font-size:11.5px;color:#9a3d25;font-weight:600;padding:3px 9px;
+ background:#fffdf8;border:1px solid #d8ccb6;border-radius:2px;white-space:nowrap}
+@media print{#xnav{display:none}}
+</style>
+</head>
+<body>
+<div id="xnav"><div class="xin"><span class="xlbl">2 Samuel 5 &middot; lesson set</span><a href="index.html">Facilitator guide</a><a href="verses.html">Verses in full</a><span class="cur">Deliver or drop</span></div></div>
+<div class="bar"><div class="in">
+ <p>Everything from four practice runs, in one page. Decide once, then teach.</p>
+ <button onclick="window.print()">Print</button>
+</div></div>
+
+<div class="wrap">
+<p class="kick">Scope decision &middot; 2 Samuel 5:1&ndash;12</p>
+<h1>What to deliver, what to drop</h1>
+
+<div class="thesis">
+ <div class="lbl">The one lesson</div>
+ <p>God made David king, and David understood the throne was not for him. It was for the people.</p>
+ <p>Everything that serves that sentence stays. Everything else is a different lesson, and you are
+ not responsible for teaching all of them today.</p>
+</div>
+
+<h2>Say it out loud <span>33 minutes</span></h2>
+<p class="hint">The floor, not the plan. Drop any one of these and the lesson stops holding together.</p>
+<table>
+<tr><td class="m">2 min</td><td class="w"><b>Welcome and frame</b></td>
+ <td>Title, text, and the two halves: verses 1 to 5 he becomes king, 6 to 12 he takes the city.
+ <span class="why">Saying the shape up front tells them where you are going.</span></td></tr>
+
+<tr><td class="m">4 min</td><td class="w"><b>Verses 1 to 3</b><br>flesh and blood, the shepherd charge, the covenant<span class="new">reader</span></td>
+ <td>Have a class member read it, picked <em>before</em> class so you do not lose thirty seconds on volunteers.
+ Verse 2 says <em>shepherd my people</em>. Verse 3 is a covenant made before the LORD, and it is not the divine covenant.
+ <span class="why">Your shepherd thread and your fairness point both live in the text here. Remember who is standing in that room: Abner brought them.</span></td></tr>
+
+<tr><td class="m">3 min</td><td class="w"><b>Verses 4 to 5, the three anointings</b></td>
+ <td>Ten to fifteen, thirty over Judah, thirty-seven over Israel. More than twenty years.
+ <span class="why">Application one is in the arithmetic. You do not have to argue for it.</span></td></tr>
+
+<tr><td class="m">5 min</td><td class="w"><b>Verses 6 to 9, the action</b><br><span style="color:var(--rust)">all five beats, every time</span></td>
+ <td>They taunt him &rarr; he offers the command &rarr; Joab goes up the shaft &rarr;
+ <b>he takes the stronghold</b> &rarr; <b>he names it the City of David</b>.
+ <span class="why">Four practice runs have ended without the capture. Say the fifth and fourth beats before you let yourself move on.</span></td></tr>
+
+<tr><td class="m">2 min</td><td class="w"><b>The proverb, and Matthew 21:14</b></td>
+ <td>A saying came out of verse 8 and people misused it. Jesus received the blind and the lame in the temple and healed them. Overturned, not softened.
+ <span class="why">Relationship, not the name. Two sentences and one verse.</span></td></tr>
+
+<tr><td class="m">1 min</td><td class="w"><b>Verse 10</b></td>
+ <td>He grew great, and the LORD was with him.
+ <span class="why">Point back at verse 6 here. This is why he never argued with them.</span></td></tr>
+
+<tr><td class="m">2 min</td><td class="w"><b>Verse 11, Hiram</b></td>
+ <td>A foreign king sends the cedar, the masons, the carpenters, and builds the palace.
+ <span class="why">Help from an unexpected source, which sets up the key text. Do not teach it as a mistake.</span></td></tr>
+
+<tr><td class="m">4 min</td><td class="w"><b>Verse 12, the key text</b><span class="new">pair with v10</span></td>
+ <td>Read it. Name it as the key text. Two things David understood: who put him there, and who it was for.
+ Then pair it: he grew great <em>because</em> the Lord was with him.
+ <span class="why">Your own insight, and the thing that keeps verse 12 from sounding like self-promotion. This is the lesson; everything above was getting here.</span></td></tr>
+
+<tr><td class="m">4 min</td><td class="w"><b>Three applications, one each</b></td>
+ <td>Wait on the Lord. When you are right you do not have to argue, <b>because he already had a plan</b>. What you are given is not just for you.
+ <span class="why">Ninety seconds each, stated not developed. The plan is what makes number two concrete instead of pious.</span></td></tr>
+
+<tr><td class="m">4 min</td><td class="w"><b>The Joab application</b><br>and the question<span class="new">alliance</span></td>
+ <td>One sentence of backstory: <em>the man who gathered those tribes for David is the man Joab killed, and David had about a day to convince ten tribes he had no part in it.</em>
+ Then ask the question below.
+ <span class="why">That sentence is why the backstory matters and why you can skip the rest of it today.</span></td></tr>
+
+<tr><td class="m">2 min</td><td class="w"><b>Close</b><br>spoiler alert and homework</td>
+ <td>This is not the last time Joab does something like this. David is still trying to get something done about him from his deathbed, 1 Kings 2. Then: read verses 13 to 25 this week. Twice the Philistines come, twice he asks God, twice God answers differently. Come back and tell me why.
+ <span class="why">Gives next week a destination and finally brings in Amasa.</span></td></tr>
+</table>
+
+<h2>Say it in one line <span>compress, do not cut</span></h2>
+<table>
+<tr><td class="w"><b>Jebus becomes Jerusalem</b></td><td>Canaanites held it; two tribes had already failed to take it.</td></tr>
+<tr><td class="w"><b>Fortified</b></td><td>Keep the cereal line. Eight seconds, and it works.</td></tr>
+<tr><td class="w"><b>The Millo</b></td><td>&ldquo;He built it up from what was already there.&rdquo; Skip the Hebrew word.</td></tr>
+<tr><td class="w"><b>The three-day feast</b></td><td>&ldquo;Thousands came from every tribe and they feasted three days.&rdquo;</td></tr>
+<tr><td class="w"><b>Character and reputation</b></td><td>Fifteen seconds, and it is yours. Say it exactly as you say it now.</td></tr>
+<tr><td class="w"><b>The other city of David</b></td><td>Luke 2: that one is Bethlehem. Earns its place in December.</td></tr>
+</table>
+
+<h2>Say these exactly <span>learn as sentences, not ideas</span></h2>
+<p class="hint">In the moment you will not have time to compose. Two people are coming: Brother Gregory
+and Benny.</p>
+
+<div class="script">
+ <div class="who">When somebody takes the lesson somewhere else</div>
+ <p>&ldquo;That&rsquo;s an excellent point. In order for us to get through this lesson, I&rsquo;m going
+ to have to put that on pause and make sure that I follow up with you after class. And I look
+ forward to that, because we can have a full conversation about it.&rdquo;</p>
+ <p class="after">Then, if you want it warmer: <em>looks like we&rsquo;ll get to spend some good
+ quality time together.</em> Validate, defer to the clock rather than to them, promise follow-up.
+ Works on both of them, unchanged.</p>
+</div>
+
+<div class="script">
+ <div class="who">The Joab discussion question</div>
+ <p>&ldquo;Think about a time you&rsquo;ve had to work with somebody you really did not want to be
+ bothered with, but it worked out in your favor that you worked together.&rdquo;</p>
+ <p class="after">Asks for a specific memory instead of agreement, and builds the resolution into
+ the question. Better than &ldquo;doesn&rsquo;t that happen to you?&rdquo;</p>
+</div>
+
+<h2>Leave it out <span>it goes somewhere else</span></h2>
+<p class="hint">Nothing here is wrong or wasted. Each piece has a destination that is not your mouth
+tomorrow.</p>
+<table>
+<tr class="drop"><td class="w"><b>Who wrote Samuel and Chronicles</b></td>
+ <td><span class="tag t-hand">Handout</span> &nbsp;Serves nothing in this lesson.</td></tr>
+<tr class="drop"><td class="w"><b>The character list and name meanings</b></td>
+ <td><span class="tag t-hand">Handout</span> &nbsp;You name Joab and Hiram before anyone knows why they matter.</td></tr>
+<tr class="drop"><td class="w"><b>The roles of David as a list</b></td>
+ <td><span class="tag t-hand">Handout</span> &nbsp;Shepherd is the only load-bearing one, and it is in verse 2.</td></tr>
+<tr class="drop"><td class="w"><b>The full Joab backstory</b></td>
+ <td><span class="tag t-next">Next week</span> &nbsp;Seven and a half minutes. You need one sentence of it, and it is written above.</td></tr>
+<tr class="drop"><td class="w"><b>Josiah and Hezekiah</b></td>
+ <td><span class="tag t-next">Next week</span> &nbsp;Three minutes to prove a point that needs three short verses.</td></tr>
+<tr class="drop"><td class="w"><b>The five kings crowned under thirty</b></td>
+ <td><span class="tag t-hold">If asked</span> &nbsp;Worth correcting, not worth ninety seconds today.</td></tr>
+<tr class="drop"><td class="w"><b>Fairness: 2 Samuel 8:15, 1 Samuel 30</b></td>
+ <td><span class="tag t-hold">If asked</span> &nbsp;Your answer if Brother Gregory takes verse 12 where you expect.</td></tr>
+<tr class="drop"><td class="w"><b>Deuteronomy 17, rules for a king</b></td>
+ <td><span class="tag t-hold">If asked</span> &nbsp;Strong material, not needed to reach verse 12.</td></tr>
+<tr class="drop"><td class="w"><b>The second &ldquo;what comes to mind&rdquo; question</b></td>
+ <td><span class="tag t-gone">Cut</span> &nbsp;You answered it yourself both times.</td></tr>
+<tr class="drop"><td class="w"><b>The Babylonians destroying the city later</b></td>
+ <td><span class="tag t-gone">Cut</span> &nbsp;Four hundred years off topic.</td></tr>
+<tr class="drop"><td class="w"><b>&ldquo;Israel was initially called Canaan&rdquo;</b></td>
+ <td><span class="tag t-gone">Cut</span> &nbsp;Cheaper to drop than to fix.</td></tr>
+<tr class="drop"><td class="w"><b>Examples of modern sayings</b></td>
+ <td><span class="tag t-gone">Cut</span> &nbsp;Charming, and twenty seconds you do not have.</td></tr>
+<tr class="drop"><td class="w"><b>Spider-Man and Nike</b></td>
+ <td><span class="tag t-hold">Optional</span> &nbsp;If you keep the comic one, use the coach&rsquo;s version: he ducked the responsibility, let a criminal go, and that criminal killed his uncle. Fifteen seconds.</td></tr>
+</table>
+
+<h2>Watch these words <span>every one of these was said wrong in practice</span></h2>
+<table class="words">
+<tr><td class="no">Mephistopheles / Abishalom</td><td class="yes">Saul&rsquo;s grandson, Jonathan&rsquo;s son</td><td class="n">Wrong twice. Skip the name entirely.</td></tr>
+<tr><td class="no">Isma&rsquo;el</td><td class="yes">Ish-bosheth</td><td class="n">You say it right elsewhere in the same run.</td></tr>
+<tr><td class="no">Gibeon</td><td class="yes">Gibeah</td><td class="n">Saul&rsquo;s capital. Gibeon is the pool.</td></tr>
+<tr><td class="no">Abner&rsquo;s brother Asahel</td><td class="yes">Joab&rsquo;s brother Asahel</td><td class="n">The whole motive depends on it.</td></tr>
+<tr><td class="no">made commander</td><td class="yes">made king</td><td class="n">Verse 12 is about the throne.</td></tr>
+<tr><td class="no">outside the gate</td><td class="yes">in the gateway</td><td class="n">At the refuge gate is the harder fact.</td></tr>
+<tr><td class="no">he finishes the Philistines</td><td class="yes">he breaks them</td><td class="n">They turn up again later.</td></tr>
+<tr><td class="no">pissed Abner off</td><td class="yes">insulted Abner</td><td class="n">The room runs to a hundred and one.</td></tr>
+<tr><td class="no">Acts 21</td><td class="yes">Acts 2:29&ndash;30</td><td class="n">Only if you use the prophet line.</td></tr>
+<tr><td class="no">three hundred</td><td class="yes">three hundred and sixty</td><td class="n">Only if you keep the casualty count.</td></tr>
+</table>
+
+<div class="math">
+ <h3>The arithmetic</h3>
+ <table>
+ <tr><td>Say it out loud, eleven blocks</td><td class="n">33:00</td></tr>
+ <tr><td>Say it in one line, six items</td><td class="n">3:00</td></tr>
+ <tr class="tot"><td>Total before a single question</td><td class="n">36:00</td></tr>
+ </table>
+ <p class="warn">You have two built-in questions and a slot for open ones. At 36 minutes of content
+ you cannot have all three. Either the covenant question and the Joab question <em>are</em> your
+ discussion and you take no others, or you move two items from column one into column two. Decide
+ before you stand up.</p>
+</div>
+
+<div class="rule3">
+ <h3>If you run over anyway, cut in this order</h3>
+ <ol>
+  <li><b>The three-day feast</b> and the Jebus background. Thirty seconds each.</li>
+  <li><b>Application one to two sentences.</b> Everyone there has heard &ldquo;wait on the Lord.&rdquo;</li>
+  <li><b>The proverb block</b> to one sentence plus Matthew 21:14.</li>
+  <li><b>Verses 4 and 5</b> to the three ages only, no reign lengths.</li>
+ </ol>
+ <p class="warn" style="color:var(--ink3)">Never cut: the capture, verse 12, or the Joab question.</p>
+</div>
+
+<div class="drill">
+ <h3>Do this twice before you teach</h3>
+ <p>Read the <b>left column only</b>, out loud, in order. Eleven block names, no content. Then do
+ it again.</p>
+ <p>Your own diagnosis was right: you know the information, the trouble is putting it in the
+ correct place. That is a sequence problem, and more studying will not touch it. Rehearsing the
+ order without the content is what fixes it.</p>
+</div>
+
+<footer>
+The test for anything not on this page: does it help them understand that the throne was not for
+him? If it does, keep it. If it is interesting but does not, it belongs to a lesson you have not
+taught yet.
+</footer>
+</div>
+</body>
+</html>
